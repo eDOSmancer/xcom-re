@@ -1,6 +1,17 @@
 build/
 __pycache__/
-*.exe
-*.EXE
-*.dat
-*.DAT
+/native/run/
+/native/sdl/
+/sdl/
+*.tar.gz
+*.zip
+# nothing of the original game; the folders in hd/masters only have the names of its files
+*.[eE][xX][eE]
+*.[cC][oO][mM]
+*.[dD][aA][tT]
+*.[cC][aA][tT]
+*.[pP][cC][kK]
+*.[sS][cC][rR]
+*.[sS][pP][kK]
+*.[fF][lL][iI]
+!/hd/masters/*/*/

@@ -1,0 +1,43 @@
+#!/bin/bash
+# play [--skip-intro] : the whole game, as UFO.BAT does it: intro, then world map and battles in turn.
+# play --game FOLDER  : the first time: copies your own game (the folder of X-COM: UFO Defense, or XCOM in it) to run/XCOM, then plays.
+#                       Without it, the program looks for the Steam copy. Your game folder is only read; saved games are in run/XCOM/GAME_*.
+# The world map ends with 2 when a battle follows. Closing the window ends everything (code 99).
+# XCOM_SCRIPTS=FOLDER runs everything without a window from intro.txt, geoscape0.txt, tactical1.txt, geoscape1.txt there.
+# Settings: XCOM_GAME=FOLDER (another copy of the game), XCOM_WINDOW=1280x960, XCOM_FULLSCREEN=1, XCOM_FRAME_MS=53 (time of one step of the main loops)
+# High resolution: the large pictures are in masters/ here (or ../hd/masters, ../build/hd/masters); F11 switches; XCOM_HD=0 starts without, XCOM_MASTERS=FOLDER takes others
+here=$(dirname "$(readlink -f "$0")")
+programs=$here; [ -d "$here/build" ] && programs=$here/build
+for m in "$here/masters" "$here/../hd/masters" "$here/../build/hd/masters"; do
+    [ -z "$XCOM_MASTERS" ] && [ -d "$m" ] && export XCOM_MASTERS=$(readlink -f "$m")
+done
+from=; skip=
+while [ $# -gt 0 ]; do
+    case $1 in
+        --skip-intro) skip=1;;
+        --game) from=$2; [ -d "$from" ] || { echo "play: no folder: $from"; exit 1; }; shift;;
+        *) echo "play: unknown: $1"; exit 1;;
+    esac; shift
+done
+if [ -z "$XCOM_GAME" ] && [ ! -d "$here/run/XCOM" ]; then
+    for f in "$from" "$HOME/.local/share/Steam/steamapps/common/XCom UFO Defense" "$HOME/.steam/steam/steamapps/common/XCom UFO Defense"; do
+        for g in "$f/XCOM" "$f"; do
+            if [ -n "$f" ] && [ -f "$g/UFOEXE/GEOSCAPE.EXE" ]; then
+                echo "copying $g"; rm -rf "$here/run/new"; mkdir -p "$here/run" && cp -r "$g" "$here/run/new" && chmod -R u+w "$here/run/new" && mv "$here/run/new" "$here/run/XCOM" || exit 1; break 2
+            fi
+        done
+        [ -n "$f" ] && [ "$f" = "$from" ] && { echo "play: no UFOEXE/GEOSCAPE.EXE in $from"; exit 1; }
+    done
+elif [ -n "$from" ]; then echo "play: run/XCOM is there already; --game is not used"
+fi
+cd "${XCOM_GAME:-$here/run/XCOM}" 2>/dev/null || { echo "play: your own copy of the game is needed: play --game FOLDER"; exit 1; }
+run() { local p=$1; shift; [ -n "$XCOM_SCRIPTS" ] && export XCOM_SCRIPT="$XCOM_SCRIPTS/$p$1.txt"
+        "$programs/xcom-$p" "$@"; code=$?
+        [ $code -eq 98 ] || [ $code -eq 99 ] && exit 0     # end of a script, window closed
+        [ $code -gt 127 ] && { echo "$p stopped with code $code"; exit 1; }; return 0; }
+[ -n "$skip" ] || run intro
+run geoscape 0
+while [ $code -ge 2 ]; do
+    run tactical 1
+    run geoscape 1
+done

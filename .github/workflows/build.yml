@@ -1,0 +1,102 @@
+# Two separate builds. Nothing of the original game is needed or used here; the player needs an own copy.
+#   programs: the native Linux programs (32-bit, SDL3 inside)      pictures: the high-resolution pictures, checked and packed
+# Every push: artifacts of the run. A tag v...: also a release with both.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  programs:
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 30
+    env:
+      CC: gcc-14
+      STRIP: strip
+      DEBIAN_FRONTEND: noninteractive
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Compiler and 32-bit libraries
+        run: |
+          dpkg --add-architecture i386
+          apt-get update
+          apt-get install -y --no-install-recommends gcc-14 gcc-14-multilib cmake ninja-build pkg-config python3 ca-certificates curl file libwayland-bin \
+            lib{x11,xext,xrandr,xcursor,xfixes,xi,xss,xtst,xkbcommon,wayland,decor-0,egl,gl,gles,drm,gbm,udev,dbus-1,asound2,pulse,pipewire-0.3}-dev:i386
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native
+            geoscape
+            tactical
+            intro
+      - name: SDL3 from the last run
+        id: sdl
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: sdl
+          key: sdl-ubuntu24.04-gcc14-${{ hashFiles('native/build_sdl.sh') }}
+      - name: Build SDL3
+        if: steps.sdl.outputs.cache-hit != 'true'
+        run: native/build_sdl.sh sdl
+      - name: Build the programs
+        run: python3 native/build.py --sdl sdl
+      - name: Check
+        run: native/check.sh
+      - name: Pack
+        run: native/package.sh xcom-native-linux.tar.gz sdl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xcom-native-linux
+          path: xcom-native-linux.tar.gz
+          if-no-files-found: error
+
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: hd
+      - name: Check and pack
+        run: python3 hd/pack.py xcom-hd-masters.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xcom-hd-masters
+          path: xcom-hd-masters.zip
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [programs, pictures]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          merge-multiple: true
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum xcom-native-linux.tar.gz xcom-hd-masters.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Your own copy of the game is needed. Unpack the programs, then the pictures inside xcom-native, and start: ./play --game FOLDER" \
+            xcom-native-linux.tar.gz xcom-hd-masters.zip SHA256SUMS
