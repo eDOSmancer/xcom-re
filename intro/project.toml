@@ -1,0 +1,15 @@
+[project]
+name = "intro"
+
+[target]
+arch = "x86"
+
+[compiler]
+toolchain = "watcom-9.5-emu"
+flags = "-3r -d2 -ms"
+[compiler.flagsets]        # other option sets proven for some modules: name = "flags"
+wc10-sound = { toolchain = "watcom-10.0-emu", flags = "-3r -d2 -ms" }   # newsound.c: StartFx/play_sound match only with Watcom 10.0, the rest of the file with 9.5 and 10.0
+
+[original]
+file = "INTRO.EXE"
+sha256 = "513569ceea82ee0b265cad3605b82324ac1adcd98adbff7f6ce0fbef7af4da30"

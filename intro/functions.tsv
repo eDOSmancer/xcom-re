@@ -1,0 +1,199 @@
+address	name	size	kind	status	options	source	prototype
+00010010	FlicTimerRoutine	58	game	matched	default	src/FlicTimerRoutine.c	void FlicTimerRoutine(void)
+0001004a	main	666	game	matched	default	src/main.c	int main(short argc, char **argv)
+000102e4	Draw_Fli	455	game	matched	default	src/Draw_Fli.c	void Draw_Fli(char *Name, void *Buffer, void *TempPal, short FI, short FO, short FH)
+000104ab	DrawFrame	363	game	matched	default	src/DrawFrame.c	void DrawFrame(void)
+00010616	BlackPal	106	game	matched	default	src/BlackPal.c	void BlackPal(void)
+00010680	SetPal	130	game	matched	default	src/SetPal.c	void SetPal(unsigned char *pal)
+00010702	FadeIn	352	game	matched	default	src/FadeIn.c	void FadeIn(unsigned char *pal, short rate)
+00010862	FadeOut	273	game	matched	default	src/FadeOut.c	void FadeOut(unsigned char *pal, short rate)
+00010973	ShiftPal	73	game	matched	default	src/ShiftPal.c	void ShiftPal(unsigned char *pal)
+000109bc	BlackScreen	78	game	matched	default	src/BlackScreen.c	void BlackScreen(void)
+00010a0a	CopyScreen	87	game	matched	default	src/CopyScreen.c	void CopyScreen(unsigned long *ii, int Lines)
+00010a61	ShowIff	236	game	matched	default	src/ShowIff.c	void ShowIff(char *name, unsigned char *sg, signed char ratein, signed char seconds, signed char rateout)
+00010b4d	Iff2Scr	424	game	matched	default	src/Iff2Scr.c	unsigned char *Iff2Scr(unsigned char *si)
+00010cf5	FindStr	153	game	matched	default	src/FindStr.c	char *FindStr(unsigned char *si, char *str)
+00010d8e	DoFx	322	game	matched	default	src/DoFx.c	void DoFx(void)
+00010ed0	ScanLine	108	asm	todo	default		void ScanLine(unsigned char *data, int width)
+00010f3c	FUN_00010f3c	24	asm	todo	default		
+00010f54	ScanColorMap	185	asm	todo	default		void ScanColorMap(unsigned char *data)
+0001100d	ScanBRun	80	asm	todo	default		void ScanBRun(unsigned char *data, int width)
+00011060	InstallTimerInterrupt	178	asm	todo	default		void InstallTimerInterrupt(void *routine, int rate)
+00011112	RemoveTimerInterrupt	127	asm	todo	default		void RemoveTimerInterrupt(void)
+00011191	FUN_00011191	20	asm	todo	default		
+000111a5	FUN_000111a5	66	asm	todo	default		
+000111e8	FUN_000111e8	8	library	todo	default		
+000111f0	__CHK	16	library	todo	default		
+00011203	__STK	45	library	todo	default		
+00011230	LoadSamples	336	game	matched	default	src/LoadSamples.c	void LoadSamples(void)
+00011380	Message	34	game	matched	default	src/Message.c	void Message(char *m)
+000113a2	SoundInit	1469	game	matched	default	src/SoundInit.c	int SoundInit(void)
+0001195f	SoundShutDown	132	game	matched	default	src/SoundShutDown.c	void SoundShutDown(void)
+000119e3	SetMasterVolume	66	game	matched	default	src/SetMasterVolume.c	void SetMasterVolume(int Vol)
+00011a25	StopTune	64	game	matched	default	src/StopTune.c	void StopTune(void)
+00011a65	StartTune	461	game	matched	default	src/StartTune.c	int StartTune(int n)
+00011c32	PostPending	81	game	matched	default	src/PostPending.c	void PostPending(SNDSTRUC *snd)
+00011c83	PendingStatus	190	game	matched	default	src/PendingStatus.c	int PendingStatus(void)
+00011d41	ProcessAllChannels	838	game	matched	default	src/ProcessAllChannels.c	void ProcessAllChannels(void)
+00012087	ProcessSound	31	game	matched	default	src/ProcessSound.c	void ProcessSound(void)
+000120a6	TimerRoutine	327	game	matched	default	src/TimerRoutine.c	void TimerRoutine(void)
+000121ed	GetLowerPriority	219	game	matched	default	src/GetLowerPriority.c	int GetLowerPriority(unsigned short p)
+000122c8	FindSampleSlot	204	game	matched	default	src/FindSampleSlot.c	int FindSampleSlot(void)
+00012394	LookForResident	100	game	matched	default	src/LookForResident.c	short LookForResident(int Num)
+000123f8	LoadSample	481	game	matched	default	src/LoadSample.c	short LoadSample(int Num)
+000125d9	SoundFilter	502	game	matched	default	src/SoundFilter.c	int SoundFilter(int Num)
+000127cf	StartFx	650	game	matched	wc10-sound	src/StartFx.c	int StartFx(short Num, short Vol, short Pan)
+00012a59	SoundInit2	41	game	matched	default	src/SoundInit2.c	void SoundInit2(void)
+00012a82	StopFx	128	game	matched	default	src/StopFx.c	void StopFx(int Num)
+00012b02	strcpy	31	library	todo	default		
+00012b21	_nmalloc	227	library	todo	default		
+00012c04	int386	27	library	todo	default		
+00012c1f	stricmp	57	library	todo	default		
+00012c58	strlen	25	library	todo	default		
+00012c71	_nfree	94	library	todo	default		
+00012ccf	strcat	55	library	todo	default		
+00012d06	__open_flags	180	library	todo	default		
+00012dba	__doopen	200	library	todo	default		
+00012e82	_fsopen	27	library	todo	default		
+00012e9d	fopen	10	library	todo	default		
+00012ea7	close_file	104	library	todo	default		
+00012f0f	freopen	36	library	todo	default		
+00012f33	fread	458	library	todo	default		
+000130fd	kbhit	23	library	todo	default		
+00013114	getch	29	library	todo	default		
+00013131	inp	8	library	todo	default		
+00013139	fclose	47	library	todo	default		
+00013168	__shutdown_stream_	21	library	todo	default		
+0001317d	__hex_	12	library	todo	default		
+00013189	__MkTmpFile	105	library	todo	default		
+000131f2	__doclose	137	library	todo	default		
+0001327b	outp	14	library	todo	default		
+00013300	FUN_00013300	2	library	todo	default		
+00013302	FUN_00013302	3	library	todo	default		
+00013306	FUN_00013306	537	library	todo	default		
+0001351f	__do_exit_with_msg__	66	library	todo	default		
+00013567	__fatal_runtime_error	29	library	todo	default		
+00013584	__null_FPE_rtn	1	library	todo	default		
+00013588	callreal	34	library	todo	default		int __cdecl callreal(RMC_BLK *regs)
+000135aa	DosSeek	43	library	todo	default		int __cdecl DosSeek(int handle, long offset, int whence)
+000135d5	DosOpen	31	library	todo	default		int __cdecl DosOpen(char *name, char *mode)
+000135f4	DosClose	15	library	todo	default		int __cdecl DosClose(int handle)
+00013603	DosRead	32	library	todo	default		int __cdecl DosRead(void *buffer, int length, int handle)
+0001369b	ReduceSample	41	library	todo	default		void __cdecl ReduceSample(void *samples, int length)
+000136c4	dossetmem	54	library	todo	default		void __cdecl dossetmem(void *target, int value, int length)
+000136fa	dosaddstring	43	library	todo	default		void __cdecl dosaddstring(void *target, void *samples, int length, void *volume)
+00013725	dosaddstereostring	65	library	todo	default		void __cdecl dosaddstereostring(void *target, void *samples, int length, void *left, void *right)
+00013766	dosaddSurroundstring	53	library	todo	default		void __cdecl dosaddSurroundstring(void *target, void *samples, int length, void *volume)
+0001379b	dosxormem	35	library	todo	default		void __cdecl dosxormem(void *target, int value, int length)
+000137c0	ConvertAddress	42	library	todo	default		
+00013857	AllocDosMem	58	library	todo	default		void *AllocDosMem(int bytes, int *selector)
+000138d7	DigPlayDPMI	22	library	todo	default		short __cdecl DigPlayDPMI(SNDSTRUC *sound)
+000138ed	DigPlay	23	library	todo	default		short __cdecl DigPlay(SNDSTRUC *sound)
+00013904	SetDPMIMode	21	library	todo	default		void __cdecl SetDPMIMode(short mode)
+00013919	_ReportVersionNumber	18	library	todo	default		
+00013965	AudioCapabilities	12	library	todo	default		short __cdecl AudioCapabilities(void)
+000139a6	StopSound	12	library	todo	default		void __cdecl StopSound(void)
+000139c3	PostPendingDPMI	24	library	todo	default		short __cdecl PostPendingDPMI(SNDSTRUC *sound)
+000139db	PostAudioPending	23	library	todo	default		short __cdecl PostAudioPending(SNDSTRUC *sound)
+000139f2	PendingStatusDPMI	12	library	todo	default		int __cdecl PendingStatusDPMI(void)
+000139fe	AudioPendingStatus	12	library	todo	default		short __cdecl AudioPendingStatus(void)
+00013a20	SetPlayMode	22	library	todo	default		short __cdecl SetPlayMode(short mode)
+00013a36	PendingAddress	21	library	todo	default		char *__cdecl PendingAddress(void)
+00013a4b	ReportSemaphoreAddress	26	library	todo	default		short *__cdecl ReportSemaphoreAddress(void)
+00013a7b	SetBackFillMode	22	library	todo	default		short __cdecl SetBackFillMode(short mode)
+00013a91	ReportDMAC	12	library	todo	default		short __cdecl ReportDMAC(void)
+00013a9d	NullSound	21	library	todo	default		void __cdecl NullSound(char *buffer, short length, short value)
+00013ab2	VerifyDMA	28	library	todo	default		short __cdecl VerifyDMA(char *buffer, short length)
+00013b35	RealPtr	27	library	todo	default		long __cdecl RealPtr(void *address)
+00013b50	_memorymove	23	library	todo	default		
+00013c7e	__MemAllocator	163	library	todo	default		
+00013d26	_MemFree	267	library	todo	default		
+00013e31	__unlink	63	library	todo	default		
+00013e70	__FreeDPMIBlocks	94	library	todo	default		
+00013ece	__ReAllocDPMIBlock	234	library	todo	default		
+00013fb8	__LinkUpNewMHeap	116	library	todo	default		
+0001402c	__LastFree	78	library	todo	default		
+0001407a	RationalAlloc	211	library	todo	default		
+0001414d	__CreateNewNHeap	175	library	todo	default		
+000141fc	__ExpandDGROUP	324	library	todo	default		
+00014340	__AdjustAmount	119	library	todo	default		
+000143b7	__nmemneed_	3	library	todo	default		
+000143ba	segread	40	library	todo	default		
+000143e2	int386x	25	library	todo	default		
+000143fb	tolower	14	library	todo	default		
+0001440e	__set_errno_	12	library	todo	default		
+00014431	__set_doserrno_	12	library	todo	default		
+00014468	sopen	453	library	todo	default		
+0001462d	__set_binary	101	library	todo	default		
+00014692	__allocfp	168	library	todo	default		
+0001473a	__freefp	57	library	todo	default		
+00014773	__purgefp	30	library	todo	default		
+00014791	__update_buffer	66	library	todo	default		
+000147d3	fseek	252	library	todo	default		
+000148cf	__chktty	49	library	todo	default		
+00014900	__ioalloc	119	library	todo	default		
+00014977	__qread	31	library	todo	default		
+00014996	fgetc	137	library	todo	default		
+00014a1f	__filbuf	47	library	todo	default		
+00014a4e	__fill_buffer	171	library	todo	default		
+00014af9	getpid	6	library	todo	default		
+00014aff	__flush	191	library	todo	default		
+00014bbe	ftell	48	library	todo	default		
+00014bee	lseek	65	library	todo	default		
+00014c2f	__close	50	library	todo	default		
+00014c66	_CMain	79	library	todo	default		
+00014cb6	_InitRtns	75	library	todo	default		
+00014d01	_FiniRtns	79	library	todo	default		
+00014d50	__Init_Argv	189	library	todo	default		
+00014e0d	_SplitParms	233	library	todo	default		
+00014ef6	__EnterWVIDEO	38	library	todo	default		
+00014f1c	file_putc	17	library	todo	default		
+00014f2d	__fprtf	133	library	todo	default		
+00014fb2	_heapenable	16	library	todo	default		
+00014fc2	sbrk	191	library	todo	default		
+00015081	__brk	194	library	todo	default		
+00015144	__int386x_	56	library	todo	default		
+0001517c	FUN_0001517c	37	library	todo	default		
+000151b0	FUN_000151b0	62	library	todo	default		
+00015222	FUN_00015222	3	library	todo	default		
+00015522	__get_errno_ptr_	6	library	todo	default		
+00015528	__get_doserrno_ptr_	6	library	todo	default		
+0001552e	isatty	30	library	todo	default		
+00015558	__set_errno_dos	102	library	todo	default		
+000155be	__IOMode	85	library	todo	default		
+00015613	__SetIOMode	21	library	todo	default		
+00015630	memset	24	library	todo	default		
+00015648	tell	17	library	todo	default		
+00015659	__InitFiles	120	library	todo	default		
+000156d1	__full_io_exit_	12	library	todo	default		
+000156e2	docloseall	82	library	todo	default		
+00015739	__flushall	47	library	todo	default		
+00015768	getche	29	library	todo	default		
+00015785	__qwrite	124	library	todo	default		
+00015801	unlink	31	library	todo	default		
+00015820	stackavail	9	library	todo	default		
+00015829	__CommonInit_	11	library	todo	default		
+00015834	__null_int23_exit_	1	library	todo	default		
+00015835	exit	24	library	todo	default		
+0001584d	_exit	22	library	todo	default		
+00015863	fputc	164	library	todo	default		
+00015907	__prtf	641	library	todo	default		
+00015b88	getprintspecs	307	library	todo	default		
+00015cbb	evalflags	91	library	todo	default		
+00015d16	far_strlen	36	library	todo	default		
+00015d3a	far_other_strlen	35	library	todo	default		
+00015d5d	fmt4hex	97	library	todo	default		
+00015dbe	FixedPoint_Format	219	library	todo	default		
+00015e99	float_format	7	library	todo	default		
+00015ea0	formstring	1097	library	todo	default		
+000162e9	zupstr	24	library	todo	default		
+00016310	_STOSB	49	library	todo	default		
+00016347	_STOSD	108	library	todo	default		
+000163b3	_Alphabet	156	special	todo	default		
+000163d8	utoa	74	library	todo	default		
+00016422	itoa	27	library	todo	default		
+0001643d	_no_support_loaded	1	library	todo	default		
+0001644f	Alphabet	37	library	todo	default		
+00016474	ultoa	73	library	todo	default		
+000164bd	ltoa	27	library	todo	default		
+000164d8	toupper	14	library	todo	default		

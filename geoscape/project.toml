@@ -1,0 +1,28 @@
+[project]
+name = "geoscape"
+
+[target]
+arch = "x86"
+
+[compiler]
+toolchain = "watcom-9.5-emu"
+flags = "-4r -oaxet"     # -oe: small functions of the same file are expanded in place
+[compiler.flagsets]        # other option sets proven for some modules: name = "flags"
+inline = "-4r -oaxt -oe=100 -s"  # small functions of the same file are expanded in place (palette fades)
+noalias = "-4r -oilrt -oe -s"    # files built without -oa: globals are read again after stores
+nosched = "-4r -oailt -oe -s"    # the first module: instructions in source order
+plain = "-4r -oilt -oe -s"
+sound = "-3r -d2 -ms"            # newsound.c, as in INTRO.EXE (its debugging information)
+
+wc10 = { toolchain = "watcom-10.0-emu", flags = "-4r -oaxet" }   # tactical 0x392b0-0x3f21f was built with Watcom 10.0; `wc10:o-LETTERS` too
+wc10-noalias = { toolchain = "watcom-10.0-emu", flags = "-4r -oilrt -oe -s" }
+wc10-nosched = { toolchain = "watcom-10.0-emu", flags = "-4r -oailt -oe -s" }
+wc10-sound = { toolchain = "watcom-10.0-emu", flags = "-3r -d2 -ms" }   # newsound.c: StartFx/play_sound match only with Watcom 10.0, the rest of the file with 9.5 and 10.0
+
+[compiler.variants]        # each file has its own mix of these optimisation letters: flag set `o-LETTERS`
+letters = "ailrt"
+pattern = "-4r {} -oe -s"
+
+[original]
+file = "GEOSCAPE.EXE"
+sha256 = "6dff79b532e1da687e30624ba7b2a1215433467fcd9061415d498c9998df61d3"

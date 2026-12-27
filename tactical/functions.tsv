@@ -1,0 +1,716 @@
+address	name	size	kind	status	options	source	prototype
+00010180	copy_to_screen	9	game	matched	default	src/copy_to_screen.c	void copy_to_screen(int from)
+00010190	do_nothing	1	game	matched	default	src/copy_to_screen.c	void do_nothing(void)
+000101a0	start_mouse	76	game	matched	nosched	src/start_mouse.c	int start_mouse(struct mouse_setup *src, int second)
+000101f0	redraw_mouse_cursor	172	game	matched	default	src/redraw_mouse_cursor.c	void redraw_mouse_cursor(void)
+000102a0	hide_cursor	77	game	matched	default	src/hide_cursor.c	void hide_cursor(void)
+000102f0	erase_mouse_cursor	14	game	matched	default	src/erase_mouse_cursor.c	void erase_mouse_cursor(void)
+00010300	stop_timer_and_cursor	101	game	matched	default	src/stop_timer_and_cursor.c	void stop_timer_and_cursor(void)
+00010370	poll_mouse	246	game	matched	default	src/poll_mouse.c	void poll_mouse(void)
+00010470	set_cursor_pair	12	game	matched	default	src/set_cursor_pair.c	void set_cursor_pair(int first, int second)
+00010480	take_counter	75	game	matched	default	src/take_counter.c	long take_counter(short kind)
+000104d0	clear_clicks	17	game	matched	default	src/clear_clicks.c	void clear_clicks(void)
+000104f0	read_click	136	game	matched	default	src/read_click.c	short read_click(short button, int *x, int *y)
+00010580	wait_click	140	game	matched	default	src/wait_click.c	short wait_click(short button, int *x, int *y)
+00010610	get_mouse_position	18	game	matched	default	src/get_mouse_position.c	void get_mouse_position(int *x, int *y)
+00010630	wait_ticks	27	game	matched	default	src/wait_ticks.c	void wait_ticks(unsigned int ticks)
+00010650	build_file_path	193	game	matched	default	src/build_file_path.c	void build_file_path(char *path, const char *name, const char *ext)
+00010720	load_font_files	137	game	matched	default	src/load_column_files.c	int load_font_files(const char *name, int *offsets, unsigned char *data, int font)
+000107b0	font_glyph	43	game	matched	default	src/font_glyph.c	unsigned char *font_glyph(int font, int n)
+000107e0	font_max_height	92	game	matched	default	src/font_glyph.c	unsigned int font_max_height(int font)
+00010840	font_height	33	game	matched	default	src/font_glyph.c	unsigned int font_height(int font)
+00010870	font_char_width	118	game	matched	default	src/font_glyph.c	int font_char_width(unsigned char c, int font)
+000108f0	font_text_width	41	game	matched	default	src/font_glyph.c	unsigned int font_text_width(char *text, int font)
+00010920	draw_font_text_centred	64	game	matched	default	src/font_glyph.c	int draw_font_text_centred(struct surface *surface, int y, char *text, int font, unsigned char *colours)
+00010960	draw_font_text	241	game	matched	default	src/font_glyph.c	int draw_font_text(struct surface *surface, int x, int y, char *text, int font, unsigned char *colours)
+00010a60	read_whole_file	91	game	matched	default	src/font_glyph.c	int read_whole_file(void *buf, const char *name)
+00010ac0	wait_retrace	41	game	matched	default	src/font_glyph.c	void wait_retrace(int count)
+00010af0	fade_palette	361	game	matched	default	src/font_glyph.c	void fade_palette(unsigned char *rgb, unsigned int first, unsigned int count, unsigned int step, unsigned int start)
+00010c60	fade_down_to	381	game	matched	default	src/font_glyph.c	void fade_down_to(unsigned char *rgb, unsigned int first, unsigned int count, unsigned int step, unsigned int limit)
+00010de0	fade_palette_in	401	game	matched	default	src/font_glyph.c	void fade_palette_in(unsigned char *rgb, unsigned int first, unsigned int count, unsigned int step)
+00010f80	fade_palette_out	444	game	matched	default	src/font_glyph.c	void fade_palette_out(unsigned char *rgb, unsigned int first, unsigned int count, unsigned int step, unsigned int start)
+00011140	wait_retrace_start	41	game	matched	default	src/font_glyph.c	void wait_retrace_start(int count)
+00011170	set_palette_range	35	game	matched	default	src/font_glyph.c	void set_palette_range(unsigned char *rgb, unsigned int first, unsigned int count)
+000111a0	read_four_chars	68	game	matched	default	src/font_glyph.c	char *read_four_chars(char *buf, FILE *stream)
+000111f0	read_be_long	56	game	matched	default	src/font_glyph.c	unsigned long read_be_long(FILE *stream)
+00011230	read_palette_chunk	104	game	matched	default	src/font_glyph.c	void read_palette_chunk(unsigned char *palette, FILE *stream)
+000112a0	unpack_body_chunk	149	game	matched	default	src/font_glyph.c	void unpack_body_chunk(char *dst, FILE *stream)
+00011340	read_image_header	219	game	matched	default	src/font_glyph.c	void read_image_header(FILE *stream, int size)
+00011420	load_ilbm_palette	488	game	matched	default	src/font_glyph.c	int load_ilbm_palette(unsigned char *palette, char *name)
+00011610	load_ilbm	446	game	matched	default	src/font_glyph.c	int load_ilbm(char *dst, char *name)
+000117d0	load_file_to_screen	17	game	matched	default	src/font_glyph.c	int load_file_to_screen(int screen, char *name)
+000117e4	sine	4	asm	todo	default		
+000117e8	cosine	63	asm	todo	default		
+00011827	scale_by_sine	63	asm	todo	default		
+00011a46	next_random	72	asm	todo	default		int next_random(int *seed)
+00011a8e	seed_random	78	asm	todo	default		void seed_random(int *seed, unsigned int number)
+00011adc	random_below	78	asm	todo	default		
+00011b2a	square_root_16	279	asm	todo	default		
+00011c41	square_root_32	907	asm	todo	default		
+00011fcc	rotate_point	194	asm	todo	default		
+0001208e	fixed_multiply	28	asm	todo	default		
+000120aa	sine_signed	32	asm	todo	default		
+000120ca	cosine_signed	32	asm	todo	default		
+00012128	set_video_mode_13h	28	asm	todo	default		void set_video_mode_13h(void)
+00012144	set_screen_buffer	37	asm	todo	default		void set_screen_buffer(int screen, void __far *buffer)
+00012169	clear_screen	38	asm	todo	default		void clear_screen(int screen)
+0001218f	screen_buffer	46	asm	todo	default		void __far *screen_buffer(int screen)
+000121bd	swap_screens	56	asm	todo	default		void swap_screens(int one, int other)
+000121f5	copy_screen	160	asm	todo	default		void copy_screen(int from, int to)
+00012295	copy_screen_changes	213	asm	todo	default		void copy_screen_changes(int from, int to, int record)
+0001236a	init_mouse	65	asm	todo	default		int init_mouse(void)
+000123ab	read_mouse	54	asm	todo	default		void read_mouse(void)
+000123e1	draw_cursor	178	asm	todo	default		void draw_cursor(void *sprite, int row, int col, void *pos)
+00012493	erase_cursor	111	asm	todo	default		void erase_cursor(void)
+00012502	install_timer	163	asm	todo	default		void install_timer(void)
+000125a5	remove_timer	127	asm	todo	default		void remove_timer(void)
+00012624	from_bcd	20	asm	todo	default		
+00012638	timer_interrupt	63	asm	todo	default		
+00012677	set_palette_entry	47	asm	todo	default		void set_palette_entry(int index, unsigned char *rgb)
+000126a6	copy_area	297	asm	todo	default		void copy_area(struct surface *source, int source_x, int source_y, int width, int height, struct surface *target, int target_x, int target_y)
+000127d0	suspend_mouse	22	asm	todo	default		void suspend_mouse(void)
+000127e6	resume_mouse	31	asm	todo	default		void resume_mouse(void)
+00012805	copy_area_shaded	186	asm	todo	default		void copy_area_shaded(struct surface *source, int source_x, int source_y, int width, int height, struct surface *target, int target_x, int target_y)
+000128bf	fill_rect	66	asm	todo	default		void fill_rect(struct surface *area, int x, int y, int width, int height, int colour)
+00012901	do_nothing_screen	22	asm	todo	default		void do_nothing_screen(void)
+00012917	draw_frame	164	asm	todo	default		void draw_frame(struct surface *area, int x, int y, int width, int height, int colour)
+000129bb	FUN_000129bb	80	asm	todo	default		
+00012a0c	draw_clipped_sprite	95	asm	todo	default		void draw_clipped_sprite(struct surface *area, int x, int y, unsigned char *picture)
+00012a6b	draw_glyph	143	asm	todo	default		void draw_glyph(struct surface *surface, int x, int y, unsigned char *glyph, unsigned char *colours)
+00012afa	draw_glyph_mirrored	147	asm	todo	default		void draw_glyph_mirrored(struct surface *area, int x, int y, unsigned char *glyph, unsigned char *colours)
+00012b8d	draw_pairs	198	asm	todo	default		void draw_pairs(struct surface *area, int x, int y, unsigned char *picture, unsigned char *colours)
+00012c53	draw_pairs_mirrored	202	asm	todo	default		void draw_pairs_mirrored(struct surface *area, int x, int y, unsigned char *picture, unsigned char *colours)
+00012d1d	draw_wide_sprite	88	asm	todo	default		void draw_wide_sprite(struct surface *area, int x, int y, unsigned char *picture)
+00012d75	FUN_00012d75	94	asm	todo	default		
+00012dd3	FUN_00012dd3	96	asm	todo	default		
+00012e33	FUN_00012e33	85	asm	todo	default		
+00012e88	FUN_00012e88	161	asm	todo	default		
+00012f2c	show_work_screen	40	asm	todo	default		void show_work_screen(void)
+00012f54	clear_work_screen	40	asm	todo	default		void clear_work_screen(void)
+00012f7c	copy_screen_range	142	asm	todo	default		void copy_screen_range(int to_screen, unsigned char *start, unsigned char *end)
+0001300a	copy_rect_to_screen	378	asm	todo	default		void copy_rect_to_screen(int left, int top, int right, int bottom)
+00013184	set_text_mode	28	asm	todo	default		void set_text_mode(void)
+000131a0	show_rectangle	131	asm	todo	default		void show_rectangle(int left, int top, int right, int bottom)
+00013223	unpack_picture	97	asm	todo	default		void unpack_picture(void *packed, void *target)
+00013284	draw_box	293	asm	todo	default		void draw_box(int top, int left, int height, int width, unsigned char colour)
+000133a9	draw_sprite	195	asm	todo	default		void draw_sprite(void *target, void *sprite, int width)
+0001346c	draw_shrunk_sprite_clipped	426	asm	todo	default		void draw_shrunk_sprite_clipped(unsigned char *target, unsigned char *sprite, int width, int percent, int left, int right, int top, int bottom)
+00013616	draw_shrunk_sprite_fast_clipped	608	asm	todo	default		void draw_shrunk_sprite_fast_clipped(unsigned char *target, unsigned char *sprite, int width, int percent, int left, int right, int top, int bottom)
+00013876	draw_shrunk_sprite	301	asm	todo	default		void draw_shrunk_sprite(unsigned char *target, unsigned char *sprite, int width, int percent)
+000139a3	draw_shrunk_sprite_fast	482	asm	todo	default		void draw_shrunk_sprite_fast(unsigned char *target, unsigned char *sprite, int width, int percent)
+00013b85	draw_tile_from_row	736	asm	todo	default		void draw_tile_from_row(unsigned char *dst, unsigned char *image, int arg_3, int arg_4, int arg_5)
+00013e65	draw_tile_rows	764	asm	todo	default		void draw_tile_rows(unsigned char *dst, unsigned char *image, int arg_3, int arg_4, int arg_5, int arg_6)
+00014161	draw_tile_right_half	814	asm	todo	default		void draw_tile_right_half(unsigned char *dst, unsigned char *image, int arg_3, int arg_4, int arg_5, int arg_6)
+0001448f	draw_tile_left_half	824	asm	todo	default		void draw_tile_left_half(unsigned char *dst, unsigned char *image, int arg_3, int arg_4, int arg_5, int arg_6)
+000147c7	copy_word_rows	53	asm	todo	default		void copy_word_rows(void *source, void *target, unsigned short rows, int words, int step, int backwards)
+000147fc	copy_block	64	asm	todo	default		void copy_block(unsigned char *target, unsigned char *source, int unused_3, int unused_4, int unused_5, int unused_6)
+0001483c	draw_small_glyph	64	asm	todo	default		void draw_small_glyph(void *glyph, void *target, int colour)
+0001487c	draw_large_glyph	64	asm	todo	default		void draw_large_glyph(void *glyph, void *target, int colour)
+000148bc	draw_picture_clipped	764	asm	todo	default		void draw_picture_clipped(short column, short row, unsigned char *script, short width)
+00014bb8	draw_tile_clipped	1804	asm	todo	default		void draw_tile_clipped(short x, short y, int data, int flags)
+000152c4	scroll_view_left	77	asm	todo	default		void scroll_view_left(int step)
+00015311	scroll_view_right	93	asm	todo	default		void scroll_view_right(int step)
+0001536e	scroll_view_down	94	asm	todo	default		void scroll_view_down(int step)
+000153cc	scroll_view_up	76	asm	todo	default		void scroll_view_up(int step)
+00015418	scroll_view_left_down	118	asm	todo	default		void scroll_view_left_down(int step)
+0001548e	scroll_view_right_down	122	asm	todo	default		void scroll_view_right_down(int step)
+00015508	scroll_view_left_up	106	asm	todo	default		void scroll_view_left_up(int step)
+00015572	scroll_view_right_up	122	asm	todo	default		void scroll_view_right_up(int step)
+000155ec	clear_view_top	45	asm	todo	default		void clear_view_top(int rows)
+00015619	clear_view_bottom	57	asm	todo	default		void clear_view_bottom(int rows)
+00015652	clear_view_left	60	asm	todo	default		void clear_view_left(int columns)
+00015770	setup_battle_entries	927	game	matched	default	src/setup_battle_entries.c	void setup_battle_entries(void)
+00015b10	begin_unit_turn	1181	game	matched	default	src/begin_unit_turn.c	void begin_unit_turn(void)
+00015fb0	step_battle_frame	183	game	matched	default	src/step_battle_frame.c	short step_battle_frame(void)
+00016070	walk_unit_route	639	game	matched	default	src/walk_unit_route.c	void walk_unit_route(short strict)
+000162f0	pick_unit_record	672	game	matched	default	src/pick_unit_record.c	unsigned char pick_unit_record(short index)
+00016590	find_neighbour_entry	631	game	matched	default	src/find_neighbour_entry.c	short find_neighbour_entry(short y, short x, short z)
+00016810	walk_unit_path	3023	game	matched	default	src/walk_unit_path.c	void walk_unit_path(short y, short x, short z)
+000173e0	count_sector_entries	368	game	matched	default	src/count_sector_entries.c	short count_sector_entries(short x, short y, short z)
+00017550	roll_action	258	game	matched	default	src/roll_action.c	short roll_action(short index, short level)
+00017660	attack_place	1501	game	matched	default	src/attack_place.c	short attack_place(short y, short x, short level, short flag)
+00017c40	load_attack_data	617	game	matched	default	src/load_attack_data.c	void load_attack_data(short index)
+00017eb0	choose_attack_mode	1116	game	matched	default	src/choose_attack_mode.c	short choose_attack_mode(short distance)
+00018310	find_nearest_visible_entry	559	game	matched	default	src/find_nearest_visible_entry.c	short find_nearest_visible_entry(void)
+00018540	place_entry_on_screen	307	game	matched	default	src/place_entry_on_screen.c	short place_entry_on_screen(struct entry14 *self, short y, short x, short z)
+00018680	collect_flagged_slots	95	game	matched	default	src/collect_flagged_slots.c	void collect_flagged_slots(void)
+000186e0	find_best_slot	186	game	matched	default	src/find_best_slot.c	short find_best_slot(void)
+000187a0	place_slot_on_cell	330	game	matched	default	src/place_slot_on_cell.c	short place_slot_on_cell(short index)
+000188f0	set_slot_origin_and_ground	116	game	matched	default	src/set_slot_origin_and_ground.c	int set_slot_origin_and_ground(short slot)
+00018970	mark_slot_for_current_entry	125	game	matched	default	src/mark_slot_for_current_entry.c	int mark_slot_for_current_entry(short slot)
+000189f0	give_key_slot	189	game	matched	default	src/give_key_slot.c	short give_key_slot(short key)
+00018ab0	slot_is_linked	102	game	matched	default	src/slot_is_linked.c	short slot_is_linked(short slot_no)
+00018b20	retire_slot	75	game	matched	default	src/retire_slot.c	int retire_slot(short key)
+00018b70	rate_key_slots	909	game	matched	default	src/rate_key_slots.c	short rate_key_slots(void)
+00018f00	worth_a_walk	569	game	matched	default	src/worth_a_walk.c	short worth_a_walk(short slot_no)
+00019140	select_flagged_slot	170	game	matched	default	src/select_flagged_slot.c	void select_flagged_slot(void)
+000191f0	take_over_best_entry	558	game	matched	default	src/take_over_best_entry.c	void take_over_best_entry(void)
+00019420	try_take_over_unit	517	game	matched	default	src/try_take_over_unit.c	void try_take_over_unit(short index)
+00019630	hit_unit_at_entry	358	game	matched	default	src/hit_unit_at_entry.c	void hit_unit_at_entry(short index)
+000197a0	try_key_slot_action	734	game	matched	default	src/try_key_slot_action.c	void try_key_slot_action(void)
+00019a80	find_current_key_slot	107	game	matched	default	src/find_current_key_slot.c	short find_current_key_slot(void)
+00019af0	pick_scored_record	554	game	matched	default	src/pick_scored_record.c	short pick_scored_record(short limit)
+00019d20	weigh_entries_in_range	368	game	matched	default	src/weigh_entries_in_range.c	short weigh_entries_in_range(short x, short y, short z, short range)
+00019e90	use_key_slot_item	480	game	matched	default	src/use_key_slot_item.c	void use_key_slot_item(short index)
+0001a070	try_linked_slot_action	965	game	matched	default	src/try_linked_slot_action.c	void try_linked_slot_action(void)
+0001a440	find_key_slot_with_field_33	107	game	matched	default	src/find_key_slot_with_field_33.c	short find_key_slot_with_field_33(void)
+0001a4b0	find_linked_slot	141	game	matched	default	src/find_linked_slot.c	short find_linked_slot(short target)
+0001a540	run_frames_until_action	339	game	matched	default	src/run_frames_until_action.c	void run_frames_until_action(short level)
+0001a6a0	choose_entry_to_approach	478	game	matched	default	src/choose_entry_to_approach.c	short choose_entry_to_approach(void)
+0001a880	plan_path_to_record	1197	game	matched	default	src/plan_path_to_record.c	short plan_path_to_record(short goal, short who)
+0001ad30	probe_cursor_records	246	game	matched	default	src/probe_cursor_records.c	short probe_cursor_records(short x, short y, short z)
+0001ae50	unit_fires_at_spot	1871	game	same	default	src/unit_fires_at_spot.c	void unit_fires_at_spot(void)
+0001b5a0	walk_to_linked_record	1511	game	matched	default	src/walk_to_linked_record.c	void walk_to_linked_record(void)
+0001bb90	cheapest_entry_cost	194	game	matched	default	src/cheapest_entry_cost.c	short cheapest_entry_cost(short row, short col, short level)
+0001bc60	find_route_point_near	606	game	matched	default	src/find_route_point_near.c	short find_route_point_near(short x, short y, short z)
+0001bec0	pick_record_for_entry	876	game	matched	default	src/pick_record_for_entry.c	short pick_record_for_entry(short who)
+0001c230	no_counted_unit	95	game	matched	default	src/no_counted_unit.c	short no_counted_unit(short a, short b)
+0001c290	roll_unit_action_outcome	2122	game	same	default	src/roll_unit_action_outcome.c	short roll_unit_action_outcome(void)
+0001cae0	pick_reachable_entry	179	game	matched	default	src/pick_reachable_entry.c	short pick_reachable_entry(void)
+0001cba0	count_visible_entries	112	game	matched	default	src/count_visible_entries.c	unsigned short count_visible_entries(void)
+0001cc10	step_unit_move	1076	game	matched	default	src/step_unit_move.c	void step_unit_move(void)
+0001d050	advance_unit_turn	639	game	matched	default	src/advance_unit_turn.c	void advance_unit_turn(void)
+0001d2d0	pursue_target_entry	1833	game	matched	default	src/pursue_target_entry.c	void pursue_target_entry(void)
+0001da00	find_base_cell	410	game	matched	default	src/find_base_cell.c	short find_base_cell(void)
+0001dba0	run_side_two_turn	469	game	matched	default	src/run_side_two_turn.c	void run_side_two_turn(void)
+0001dd80	take_move_turn	574	game	matched	default	src/take_move_turn.c	void take_move_turn(void)
+0001dfc0	face_nearest_enemy	1046	game	matched	default	src/face_nearest_enemy.c	void face_nearest_enemy(void)
+0001e3e0	scan_entries_for_sight	289	game	matched	default	src/scan_entries_for_sight.c	short scan_entries_for_sight(void)
+0001e500	trace_point	1	game	matched	default	src/scan_entries_for_sight.c	void trace_point(short point)
+0001e510	init_monster_entry	559	game	matched	default	src/init_monster_entry.c	void init_monster_entry(short index, short zombie)
+0001e7e0	store_padded_file_length	132	game	matched	default	src/store_padded_file_length.c	void store_padded_file_length(char *name)
+0001e870	load_battle_files	332	game	matched	default	src/load_battle_files.c	void load_battle_files(void)
+0001e9c0	read_file_in_full	351	game	matched	default	src/read_file_in_full.c	void *read_file_in_full(char *name)
+0001eb20	save_block_to_file	120	game	matched	default	src/save_block_to_file.c	void save_block_to_file(char *name, void *data, size_t count)
+0001eba0	read_data_file	251	game	matched	default	src/read_data_file.c	long read_data_file(void *buffer, char *name)
+0001eca0	free_battle_data	190	game	matched	default	src/free_battle_data.c	void free_battle_data(void)
+0001ed90	load_mode_files	1037	game	matched	default	src/load_mode_files.c	void load_mode_files(short mode)
+0001f1a0	get_file_length	146	game	matched	default	src/get_file_length.c	long get_file_length(char *name)
+0001f250	draw_unit_bars	593	game	matched	default	src/draw_unit_bars.c	void draw_unit_bars(void)
+0001f4b0	draw_rule_pair	51	game	matched	default	src/draw_rule_pair.c	void draw_rule_pair(unsigned char *p, unsigned char len, unsigned char colour)
+0001f4f0	fill_bytes_140	31	game	matched	default	src/fill_bytes_140.c	void fill_bytes_140(unsigned char *rec, unsigned char count, unsigned char value)
+0001f510	draw_small_number	210	game	matched	default	src/draw_small_number.c	void draw_small_number(short value, unsigned char colour, unsigned char *dst)
+0001f5f0	draw_capped_bar	68	game	matched	default	src/draw_capped_bar.c	void draw_capped_bar(unsigned char *dst, unsigned char width, unsigned char colour)
+0001f640	fill_band_rows	43	game	matched	default	src/fill_band_rows.c	void fill_band_rows(unsigned char *screen, unsigned char length, unsigned char colour)
+0001f670	draw_stat_page	2672	game	matched	default	src/fill_band_rows.c	void draw_stat_page(struct entry14 *entry)
+000200e0	draw_nearby_units	376	game	matched	default	src/draw_nearby_units.c	void draw_nearby_units(void)
+00020260	draw_tile_masked	82	game	matched	default	src/draw_tile_masked.c	void draw_tile_masked(char *dst, short tile)
+000202c0	show_unit_stats	1262	game	matched	default	src/show_unit_stats.c	void show_unit_stats(void)
+000207b0	copy_grid_to_screen	126	game	matched	default	src/copy_grid_to_screen.c	void copy_grid_to_screen(unsigned char map, unsigned char shade)
+00020830	draw_focus_box	410	game	matched	default	src/draw_focus_box.c	void draw_focus_box(short x, short y, short arg_3, short arg_4, short arg_5)
+000209d0	play_dimmed_sprite_anim	686	game	matched	default	src/play_dimmed_sprite_anim.c	void play_dimmed_sprite_anim(short amount)
+00020c80	play_effect	876	game	matched	default	src/play_effect.c	void play_effect(short x, short y, short z, short range, short arg_5, short arg_6, short mode)
+00020ff0	fan_effect	248	game	matched	default	src/fan_effect.c	void fan_effect(short x, short y, short z, short value, short arg_5, short arg_6)
+000210f0	start_spreads_in_window	754	game	matched	default	src/start_spreads_in_window.c	void start_spreads_in_window(void)
+000213f0	blast_cell	1032	game	matched	default	src/blast_cell.c	void blast_cell(unsigned char *cell, short layer, short power, short x, short y, short z)
+00021800	find_or_free_mark	98	game	matched	default	src/find_or_free_mark.c	struct cell_mark *find_or_free_mark(short x, short y, short z)
+00021870	smoke_cells_in_window	597	game	matched	default	src/smoke_cells_in_window.c	void smoke_cells_in_window(void)
+00021ad0	ignite_cells_in_window	820	game	matched	default	src/ignite_cells_in_window.c	void ignite_cells_in_window(void)
+00021e10	blast_through_cell	2714	game	matched	default	src/blast_through_cell.c	short blast_through_cell(short ax, short ay, short z, short power, short bx, short by)
+000228b0	spread_level_along_z	333	game	matched	default	src/spread_level_along_z.c	void spread_level_along_z(short x, short y, short z)
+00022a00	free_slots_above_cell_threshold	113	game	matched	default	src/free_slots_above_cell_threshold.c	void free_slots_above_cell_threshold(void)
+00022a80	mark_entries_facing_point	346	game	matched	default	src/mark_entries_facing_point.c	void mark_entries_facing_point(short mode, short x, short y, short z)
+00022be0	fire_single_shot	1648	game	matched	default	src/fire_single_shot.c	void fire_single_shot(void)
+00023250	turn_entry_towards_point	139	game	matched	default	src/turn_entry_towards_point.c	short turn_entry_towards_point(void)
+000232e0	turn_unit_to	381	game	matched	default	src/turn_unit_to.c	void turn_unit_to(struct entry14 *entry, unsigned char facing)
+00023460	set_screen_position	223	game	matched	default	src/set_screen_position.c	void set_screen_position(struct entry14 *pos)
+00023540	cell_to_screen	64	game	matched	default	src/cell_to_screen.c	struct screen_point cell_to_screen(short x, short y)
+00023580	screen_to_cell	154	game	matched	default	src/screen_to_cell.c	struct cell_point screen_to_cell(short a, short b)
+00023620	cursor_on_current_entry	96	game	matched	default	src/cursor_on_current_entry.c	short cursor_on_current_entry(void)
+00023680	set_facing_code	208	game	matched	default	src/set_facing_code.c	void set_facing_code(short x, short y)
+00023750	advance_timed_step	91	game	matched	default	src/advance_timed_step.c	void advance_timed_step(short *pos)
+000237b0	find_marked_entry	135	game	matched	default	src/find_marked_entry.c	unsigned char *find_marked_entry(short x, short y, short z)
+00023840	line_hits_unit	202	game	matched	default	src/line_hits_unit.c	short line_hits_unit(short line, short index)
+00023910	scatter_end_point	693	game	matched	default	src/scatter_end_point.c	void scatter_end_point(void)
+00023bd0	random_upto	112	game	matched	default	src/random_upto.c	unsigned short random_upto(short max)
+00023c40	damage_cursor_cell	513	game	matched	default	src/damage_cursor_cell.c	void damage_cursor_cell(void)
+00023e70	apply_damage	1378	game	matched	default	src/apply_damage.c	void apply_damage(short side, short notify)
+000243e0	turn_entry_into_slots	1227	game	matched	default	src/turn_entry_into_slots.c	void turn_entry_into_slots(short index)
+000248b0	drop_entry_as_item	942	game	same	default	src/drop_entry_as_item.c	void drop_entry_as_item(short index)
+00024c60	find_free_key_slot	44	game	matched	default	src/find_free_key_slot.c	short find_free_key_slot(void)
+00024c90	fire_burst	1688	game	matched	default	src/fire_burst.c	void fire_burst(void)
+00025330	use_item_at_target	1336	game	matched	default	src/use_item_at_target.c	void use_item_at_target(void)
+00025870	advance_ramp	542	game	matched	default	src/advance_ramp.c	void advance_ramp(short *value)
+00025a90	reselect_current_entry	187	game	matched	default	src/reselect_current_entry.c	short reselect_current_entry(void)
+00025b50	collect_entries_in_range	645	game	matched	default	src/collect_entries_in_range.c	short collect_entries_in_range(void)
+00025de0	can_unit_attack	442	game	matched	default	src/can_unit_attack.c	short can_unit_attack(short unit)
+00025fa0	pick_best_entry	215	game	matched	default	src/pick_best_entry.c	short pick_best_entry(void)
+00026080	start_unit_attack	2296	game	same	default	src/start_unit_attack.c	short start_unit_attack(short index)
+00026980	fire_unit_shot	798	game	matched	default	src/fire_unit_shot.c	void fire_unit_shot(void)
+00026ca0	draw_map_entry	953	game	matched	default	src/draw_map_entry.c	void draw_map_entry(short index)
+00027060	update_column_level	462	game	matched	default	src/update_column_level.c	void update_column_level(short y, short x, short z)
+00027230	cell_ground_level	71	game	matched	default	src/cell_ground_level.c	signed char cell_ground_level(short y, short x, short z)
+00027280	trace_shot_path	2849	game	same	default	src/trace_shot_path.c	short trace_shot_path(short shown)
+00027db0	add_overlay_entry	984	game	matched	default	src/add_overlay_entry.c	void add_overlay_entry(short col, short row, short base, short layer, short x, short y)
+00028190	draw_flying_shot	447	game	matched	default	src/draw_flying_shot.c	void draw_flying_shot(short sub_y, short sub_x, short height, short kind, short y, short x)
+00028390	pay_step_cost	220	game	matched	default	src/pay_step_cost.c	void pay_step_cost(short cost, struct battle_unit *unit)
+00028470	set_origin	25	game	matched	default	src/set_origin.c	void set_origin(short y, short x, short z)
+00028490	set_neighbour_cells	138	game	matched	default	src/set_neighbour_cells.c	void set_neighbour_cells(short y, short x)
+00028520	list_cell_neighbours	264	game	matched	default	src/list_cell_neighbours.c	short *list_cell_neighbours(short y, short x, short z)
+00028630	sort_neighbour_cells	130	game	matched	default	src/sort_neighbour_cells.c	void sort_neighbour_cells(void)
+000286c0	is_in_scan_band	87	game	matched	default	src/is_in_scan_band.c	short is_in_scan_band(short x, short y)
+00028720	darken_mode_block	196	game	matched	default	src/darken_mode_block.c	void darken_mode_block(void)
+000287f0	calc_unit_modifiers	518	game	matched	default	src/calc_unit_modifiers.c	void calc_unit_modifiers(void)
+00028a00	no_op	1	game	matched	default	src/calc_unit_modifiers.c	void no_op(short number)
+00028c90	check_mouse_regions	164	game	matched	default	src/check_mouse_regions.c	void check_mouse_regions(void)
+00028d40	set_origin_from_view_rect	237	game	matched	default	src/set_origin_from_view_rect.c	void set_origin_from_view_rect(void)
+00028e90	run_panel_button	1083	game	matched	default	src/run_panel_button.c	void run_panel_button(short button)
+000292d0	wait_and_set_counters	63	game	matched	default	src/wait_and_set_counters.c	void wait_and_set_counters(void)
+00029310	step_unit_field_0c	331	game	matched	default	src/step_unit_field_0c.c	void step_unit_field_0c(void)
+00029460	pick_nearest_unit	768	game	matched	default	src/pick_nearest_unit.c	void pick_nearest_unit(void)
+00029760	mark_unit_for_mode	69	game	matched	default	src/mark_unit_for_mode.c	void mark_unit_for_mode(void)
+000297b0	start_turn	1033	game	matched	default	src/start_turn.c	void start_turn(void)
+00029bc0	expire_key_slots	447	game	matched	default	src/expire_key_slots.c	void expire_key_slots(void)
+00029d80	place_entry_on_slot_cell	483	game	matched	default	src/place_entry_on_slot_cell.c	void place_entry_on_slot_cell(short index, struct entry14 *self, struct battle_unit *unit)
+00029f70	sum_carried_weight	92	game	matched	default	src/sum_carried_weight.c	short sum_carried_weight(short key)
+00029fd0	move_unit_up_one_level	1499	game	matched	default	src/move_unit_up_one_level.c	void move_unit_up_one_level(void)
+0002a5b0	try_unit_step	1267	game	matched	default	src/try_unit_step.c	void try_unit_step(void)
+0002aab0	start_origin_searches	120	game	matched	default	src/start_origin_searches.c	void start_origin_searches(void)
+0002ab30	start_origin_searches_forward	120	game	matched	default	src/start_origin_searches_forward.c	void start_origin_searches_forward(void)
+0002abb0	scroll_view_at_edge	1183	game	matched	default	src/scroll_view_at_edge.c	void scroll_view_at_edge(void)
+0002b050	tally_battle_result	2367	game	matched	default	src/tally_battle_result.c	void tally_battle_result(void)
+0002b990	save_mission_files	839	game	matched	default	src/save_mission_files.c	void save_mission_files(void)
+0002bce0	clear_entry_bit7	38	game	matched	default	src/clear_entry_bit7.c	void clear_entry_bit7(void)
+0002bd10	options_screen	823	game	matched	default	src/options_screen.c	void options_screen(void)
+0002c050	replace_walls_by_alt_record	324	game	matched	default	src/replace_walls_by_alt_record.c	void replace_walls_by_alt_record(void)
+0002c1a0	find_double_mark	219	game	matched	default	src/find_double_mark.c	short find_double_mark(short first_0, short first_1, short second_0, short second_1, short level)
+0002c280	choose_save_slot	746	game	matched	default	src/choose_save_slot.c	void choose_save_slot(void)
+0002c570	draw_save_slot_list	644	game	matched	default	src/draw_save_slot_list.c	void draw_save_slot_list(void)
+0002c800	dot_leader	135	game	matched	default	src/dot_leader.c	void dot_leader(unsigned char colour, unsigned short width, unsigned char small)
+0002c890	edit_text_field	604	game	matched	default	src/edit_text_field.c	void edit_text_field(char *text, short y, short x, short length, short colour, short small)
+0002caf0	load_save_infos	231	game	matched	default	src/load_save_infos.c	void load_save_infos(void)
+0002cbe0	save_battle_files	2347	game	matched	default	src/save_battle_files.c	void save_battle_files(char *name)
+0002d510	load_battle_map_files	1585	game	matched	default	src/load_battle_map_files.c	void load_battle_map_files(char *name)
+0002db50	load_unit_files	1058	game	matched	default	src/load_unit_files.c	void load_unit_files(void)
+0002df80	ask_abort_mission	602	game	matched	default	src/ask_abort_mission.c	void ask_abort_mission(void)
+0002e1e0	grid_cell_address	99	game	matched	default	src/grid_cell_address.c	char *grid_cell_address(short x, short y, short z)
+0002e250	cell_address	57	game	matched	default	src/cell_address.c	unsigned char *cell_address(short x, short y, short z)
+0002e290	lower_plane_byte	50	game	matched	default	src/lower_plane_byte.c	unsigned char lower_plane_byte(short x, short y, short z)
+0002e2d0	setup_line	200	game	matched	default	src/setup_line.c	void setup_line(short x0, short y0, short x1, short y1)
+0002e3a0	step_line	118	game	matched	default	src/step_line.c	void step_line(short *major, short *minor)
+0002e420	trace_fan_lines	589	game	matched	default	src/step_line.c	void trace_fan_lines(short x, short y, short z, short dir, short strength, short spacing, short count)
+0002e670	spread_level_column	421	game	matched	default	src/cell_address.c	void spread_level_column(short x, short y, short z)
+0002e820	pass_light_to_cell	2882	game	matched	default	src/cell_address.c	short pass_light_to_cell(short x, short y, short z, short power, short mode, short to_x, short to_y)
+0002f370	setup_line_and_sum	43	game	matched	default	src/setup_line_and_sum.c	short setup_line_and_sum(short x0, short y0, short x1, short y1)
+0002f3a0	reset_plane_and_mark_entries	132	game	matched	default	src/reset_plane_and_mark_entries.c	void reset_plane_and_mark_entries(void)
+0002f430	stamp_min_pattern	397	game	matched	default	src/stamp_min_pattern.c	void stamp_min_pattern(unsigned char *map, short y, short x)
+0002f5c0	fill_byte_plane	556	game	matched	default	src/fill_byte_plane.c	void fill_byte_plane(void)
+0002f7f0	tactical_main	399	game	matched	default	src/tactical_main.c	void tactical_main(int argc, char **argv)
+0002f980	clear_cell_mark_flags	33	game	matched	default	src/clear_cell_mark_flags.c	void clear_cell_mark_flags(void)
+0002f9b0	load_language_text	149	game	matched	default	src/load_language_text.c	void load_language_text(void)
+0002fa50	read_option_file	136	game	matched	default	src/read_option_file.c	void read_option_file(void)
+0002fae0	show_entry_items	1450	game	matched	default	src/show_entry_items.c	void show_entry_items(short index)
+00030090	draw_panel	206	game	matched	default	src/draw_panel.c	void draw_panel(short index)
+00030160	apply_tile_list	50	game	matched	default	src/apply_tile_list.c	void apply_tile_list(unsigned char *entry)
+000301a0	draw_label_records	87	game	matched	default	src/draw_label_records.c	void draw_label_records(unsigned char *rec)
+00030200	draw_flagged_slot_sprites	316	game	matched	default	src/draw_flagged_slot_sprites.c	void draw_flagged_slot_sprites(unsigned char *table)
+00030340	pick_up_item_at_click	544	game	matched	default	src/pick_up_item_at_click.c	void pick_up_item_at_click(unsigned char *cells, unsigned char *list)
+00030560	drop_held_item	1059	game	matched	default	src/drop_held_item.c	void drop_held_item(short mode, unsigned char *cells, unsigned char *list)
+00030990	grid_covered	307	game	matched	default	src/grid_covered.c	short grid_covered(short kind, short entry, unsigned char *list)
+00030ad0	is_cell_free_for_kind	540	game	matched	default	src/is_cell_free_for_kind.c	short is_cell_free_for_kind(short kind, short cell, unsigned char *list, short placed)
+00030cf0	place_entry_items	496	game	matched	default	src/place_entry_items.c	void place_entry_items(short mode, short entry, unsigned char *list)
+00030ee0	draw_item_at_mouse	171	game	matched	default	src/draw_item_at_mouse.c	void draw_item_at_mouse(short item)
+00030fa0	mark_tile_edges	976	game	matched	default	src/mark_tile_edges.c	void mark_tile_edges(unsigned char tile_x, unsigned char tile_y, unsigned char kind)
+00031370	item_grid_address	93	game	matched	default	src/item_grid_address.c	unsigned char *item_grid_address(short y, short x, short kind)
+000313d0	pick_pair_drop	447	game	matched	default	src/pick_pair_drop.c	void pick_pair_drop(void)
+00031590	run_inventory_screen	1450	game	matched	default	src/run_inventory_screen.c	void run_inventory_screen(void)
+00031be0	load_battle_map	4293	game	same	default	src/load_battle_map.c	void load_battle_map(void)
+00032cb0	load_terrain	805	game	matched	default	src/load_terrain.c	void load_terrain(char *name)
+00032fe0	load_map_block	1520	game	matched	default	src/load_map_block.c	short load_map_block(char *name, short y, short x, short z, unsigned char shift, short routes)
+000335d0	load_data_file	333	game	matched	default	src/load_data_file.c	short load_data_file(void *buffer, char *name)
+00033720	flag_special_cells	110	game	matched	default	src/flag_special_cells.c	void flag_special_cells(void)
+00033790	join_route_points	904	game	same	default	src/join_route_points.c	void join_route_points(short slot, short link, short code)
+00033b20	place_entries_on_spawn_points	752	game	matched	default	src/place_entries_on_spawn_points.c	void place_entries_on_spawn_points(void)
+00033e10	hand_out_item_slots	1695	game	matched	default	src/hand_out_item_slots.c	void hand_out_item_slots(void)
+000344b0	find_list_record	283	game	matched	default	src/find_list_record.c	short find_list_record(short mode, short entry, short kind)
+000345d0	find_next_matching_entry	272	game	matched	noalias	src/find_next_matching_entry.c	short find_next_matching_entry(short cur, short kind)
+000346e0	update_marker	134	game	matched	default	src/update_marker.c	void update_marker(short which)
+000347a0	run_action_menu	1155	game	matched	default	src/run_action_menu.c	void run_action_menu(void)
+00034c30	build_action_rows	2601	game	matched	default	src/build_action_rows.c	void build_action_rows(short mode)
+00035660	unit_accuracy	210	game	matched	default	src/unit_accuracy.c	short unit_accuracy(struct battle_unit *unit, struct battle_item_kind *weapon, short hand)
+00035740	draw_ring_panel	287	game	matched	default	src/draw_ring_panel.c	void draw_ring_panel(unsigned char page, unsigned char fill)
+00035860	get_facing_neighbour	132	game	matched	default	src/get_facing_neighbour.c	void get_facing_neighbour(void)
+000358f0	use_action_on_target	696	game	matched	default	src/use_action_on_target.c	void use_action_on_target(void)
+00035bb0	charge_action_to_target	236	game	matched	default	src/charge_action_to_target.c	void charge_action_to_target(void)
+00035ca0	process_key_slots	454	game	matched	default	src/process_key_slots.c	void process_key_slots(void)
+00035e70	consume_pending_hits	211	game	matched	default	src/consume_pending_hits.c	void consume_pending_hits(short x, short y, short z)
+00035f50	draw_text	1237	game	matched	default	src/draw_text.c	void draw_text(char *text, unsigned char colour, unsigned char y, short x, unsigned char small)
+00036430	draw_small_char	90	game	matched	default	src/draw_small_char.c	short draw_small_char(unsigned char ch, unsigned char colour_code, void *target)
+00036490	draw_big_char	216	game	matched	default	src/draw_big_char.c	short draw_big_char(unsigned char ch, unsigned char colour_code, void *target)
+00036570	large_char_gap	120	game	matched	default	src/large_char_gap.c	short large_char_gap(unsigned char ch)
+000365f0	glyph_width	25	game	matched	default	src/glyph_width.c	unsigned short glyph_width(unsigned char ch)
+00036610	draw_text_lines	68	game	matched	default	src/draw_text_lines.c	void draw_text_lines(char *text, unsigned char colour_code, int origin)
+00036660	draw_text_at	57	game	matched	default	src/draw_text_at.c	void draw_text_at(char *text, unsigned char colour, unsigned char row, unsigned short col)
+000366a0	draw_number	599	game	matched	default	src/draw_number.c	void draw_number(short value, unsigned char colour, unsigned char *dst, short mode)
+00036900	print_number_at	88	game	matched	default	src/print_number_at.c	void print_number_at(short value, unsigned char colour, short y, short x, short mode)
+00036960	draw_status_band	190	game	matched	default	src/draw_status_band.c	void draw_status_band(void)
+00036a20	draw_number_boxes	314	game	matched	default	src/draw_number_boxes.c	void draw_number_boxes(void)
+00036b60	draw_nested_frame	366	game	matched	default	src/draw_nested_frame.c	void draw_nested_frame(short y, short x, short h, short w, unsigned char style)
+00036cd0	pick_grid_cell	573	game	matched	default	src/print_number_at.c	short pick_grid_cell(short base)
+00036f10	format_decimal	158	game	matched	default	src/format_decimal.c	char *format_decimal(short value)
+00036fb0	draw_title_panel	167	game	matched	default	src/draw_title_panel.c	void draw_title_panel(void)
+00037060	draw_info_panel	517	game	matched	default	src/print_number_at.c	void draw_info_panel(void)
+00037270	draw_button	565	game	matched	default	src/draw_button.c	void draw_button(short top, short left, short height, short width, unsigned char shade, char *text)
+000374b0	click_box_under_mouse	284	game	matched	default	src/click_box_under_mouse.c	short click_box_under_mouse(void)
+000375d0	shade_screen_rect	178	game	matched	default	src/shade_screen_rect.c	void shade_screen_rect(short index)
+00037690	shade_buffer_rect	185	game	matched	default	src/shade_buffer_rect.c	void shade_buffer_rect(short index)
+00037750	draw_option_box	737	game	same	default	src/draw_option_box.c	void draw_option_box(short *data, short y, short x, short colour)
+00037a40	init_counters	39	game	matched	default	src/init_counters.c	void init_counters(void)
+00037a70	wait_for_flag	19	game	matched	default	src/wait_for_flag.c	void wait_for_flag(void)
+00037a90	select_menu_row	374	game	matched	default	src/select_menu_row.c	void select_menu_row(void)
+00037c10	store_scaled_field	61	game	matched	default	src/store_scaled_field.c	unsigned char store_scaled_field(void)
+00037c50	attack_found_entry	785	game	matched	default	src/store_scaled_field.c	void attack_found_entry(void)
+00037f70	regain_unit_points	46	game	matched	default	src/regain_unit_points.c	void regain_unit_points(struct entry14 *self)
+00037fa0	shoot_found_entry	634	game	matched	default	src/store_scaled_field.c	void shoot_found_entry(void)
+00038220	roll_unit_state	76	game	matched	default	src/roll_unit_state.c	void roll_unit_state(struct entry14 *self)
+00038270	process_mode_entries	199	game	matched	default	src/process_mode_entries.c	void process_mode_entries(void)
+00038340	update_side_levels	299	game	matched	default	src/update_side_levels.c	void update_side_levels(short side, short scale)
+00038470	refresh_unit_panel	105	game	matched	default	src/refresh_unit_panel.c	void refresh_unit_panel(short unit)
+000384e0	redraw_unit_view	358	game	matched	default	src/redraw_unit_view.c	void redraw_unit_view(short unit)
+00038650	shoot_with_unit	829	game	matched	default	src/shoot_with_unit.c	void shoot_with_unit(short unit)
+00038990	draw_unit_panel	328	game	matched	default	src/draw_unit_panel.c	void draw_unit_panel(short arg)
+00038ae0	mark_key_slots	157	game	matched	default	src/mark_key_slots.c	void mark_key_slots(void)
+00038b80	highest_active_level_value	120	game	matched	default	src/highest_active_level_value.c	int highest_active_level_value(void)
+00038c00	step_marker	334	game	matched	default	src/step_marker.c	void step_marker(void)
+00038da0	run_screen_mode	408	game	matched	default	src/run_screen_mode.c	void run_screen_mode(void)
+00038f40	find_origin_entry_and_refresh	125	game	matched	default	src/find_origin_entry_and_refresh.c	void find_origin_entry_and_refresh(void)
+00038fc0	select_entry_at_mouse	416	game	matched	default	src/select_entry_at_mouse.c	void select_entry_at_mouse(void)
+00039160	find_entry_at	168	game	matched	default	src/find_entry_at.c	short find_entry_at(short y, short x, short z)
+00039210	set_current_entry	159	game	matched	default	src/set_current_entry.c	void set_current_entry(short index)
+000392b0	walk_unit_path_at_once	3077	game	matched	wc10	src/walk_unit_path_at_once.c	void walk_unit_path_at_once(short x, short y, short z)
+00039ec0	save_block_from_screen	291	game	matched	wc10	src/save_block_from_screen.c	void save_block_from_screen(short top, short left, short height, short width)
+00039ff0	copy_block_to_screen	156	game	matched	wc10	src/copy_block_to_screen.c	void copy_block_to_screen(void)
+0003a090	open_door	1663	game	matched	wc10	src/open_door.c	void open_door(short mode)
+0003a710	offset_direction	210	game	matched	wc10	src/offset_direction.c	unsigned char offset_direction(short x1, short y1, short x2, short y2)
+0003a7f0	turn_unit_toward	490	game	matched	wc10	src/turn_unit_toward.c	void turn_unit_toward(struct entry14 *self, unsigned char dir)
+0003a9e0	step_unit_up	650	game	matched	wc10	src/step_unit_up.c	void step_unit_up(void)
+0003ac70	step_unit_to_level	688	game	matched	wc10	src/step_unit_to_level.c	void step_unit_to_level(short level)
+0003af20	step_unit_at	330	game	matched	wc10	src/step_unit_at.c	void step_unit_at(short y, short x)
+0003b070	find_path	741	game	matched	wc10	src/find_path.c	short find_path(short y, short x, short z)
+0003b360	count_floorless_above	342	game	matched	wc10	src/count_floorless_above.c	short count_floorless_above(short x1, short y1, short z1, short x2, short y2, short z2)
+0003b4c0	scan_ring_cells	603	game	matched	wc10	src/scan_ring_cells.c	short scan_ring_cells(short x0, short y0, short h, short y, short x, short z, struct entry14 *self)
+0003b720	find_triple_entry	85	game	matched	wc10	src/find_triple_entry.c	short find_triple_entry(short a, short b, short c)
+0003b780	trace_path	585	game	matched	wc10	src/trace_path.c	short trace_path(short start_y, short start_x, short start_z, short end_y, short end_x, short end_z, struct entry14 *self)
+0003b9d0	fill_cell_scores	310	game	matched	wc10	src/fill_cell_scores.c	void fill_cell_scores(short y0, short x0, short h, short y, short x, short z)
+0003bb10	entry_occupies	105	game	matched	wc10	src/entry_occupies.c	short entry_occupies(short y, short x, short z, struct entry14 *self)
+0003bba0	check_step_walls	2856	game	matched	wc10	src/check_step_walls.c	short check_step_walls(short y, short x, short z, short to_y, short to_x, short facing, unsigned char move_mode)
+0003c6d0	add_cell_costs	163	game	matched	wc10	src/add_cell_costs.c	int add_cell_costs(short x, short y, short z, unsigned char way)
+0003c780	check_level_step	273	game	matched	wc10	src/check_level_step.c	short check_level_step(short y, short x, short z, signed char level)
+0003c8a0	test_entry_cell	874	game	matched	wc10	src/test_entry_cell.c	short test_entry_cell(short y, short x, short z, short kind, short q1, short q2, short q3, struct entry14 *self)
+0003cc10	pair_is_free	50	game	matched	wc10	src/pair_is_free.c	short pair_is_free(short a, short b)
+0003cc50	scan_cells_for_entry	129	game	matched	wc10	src/scan_cells_for_entry.c	void scan_cells_for_entry(int x0, int y0, int h, short y, int x, int z, struct entry14 *self)
+0003cce0	find_path_2x2	699	game	matched	wc10	src/find_path_2x2.c	short find_path_2x2(short y, short x, short z)
+0003cfa0	scan_ring_cells_2x2	1102	game	same	wc10	src/scan_ring_cells_2x2.c	short scan_ring_cells_2x2(short y0, short x0, short h, short y, short x, short z, struct entry14 *self)
+0003d3f0	probe_cells_around	405	game	matched	wc10	src/probe_cells_around.c	void probe_cells_around(short y0, short x0, short h, short y, short x, short z, struct entry14 *self)
+0003d590	trace_large_path	887	game	matched	wc10	src/trace_large_path.c	short trace_large_path(short start_y, short start_x, short start_z, short end_y, short end_x, short end_z, struct entry14 *self)
+0003d910	test_wall_below	271	game	matched	wc10	src/test_wall_below.c	short test_wall_below(short y, short x, short z, struct entry14 *self)
+0003da20	walk_unit_to_cell	1555	game	matched	wc10	src/walk_unit_to_cell.c	void walk_unit_to_cell(void)
+0003e060	redraw_cells_in_front	473	game	matched	wc10	src/redraw_cells_in_front.c	void redraw_cells_in_front(void)
+0003e240	draw_cell_list	688	game	matched	wc10	src/draw_cell_list.c	void draw_cell_list(struct cell_ref *list, short count, short d_row, short d_col, short level)
+0003e4f0	draw_shaded_sprite	785	game	matched	default	src/draw_shaded_sprite.c	void draw_shaded_sprite(unsigned char *dst, unsigned char *data, short shade, short limit, short shift)
+0003e810	shade_script_tile	837	game	matched	default	src/shade_script_tile.c	void shade_script_tile(unsigned char *dest, unsigned char *script, short shade, short first_row, short last_row, short top)
+0003eb60	shade_script_tile_right	859	game	matched	default	src/shade_script_tile.c	void shade_script_tile_right(unsigned char *dest, unsigned char *script, short shade, short first_row, short last_row, short top)
+0003eec0	shade_script_tile_left	863	game	matched	default	src/shade_script_tile.c	void shade_script_tile_left(unsigned char *dest, unsigned char *script, short shade, short first_row, short last_row, short top)
+0003f220	copy_tile_transparent	96	game	matched	default	src/copy_tile_transparent.c	void copy_tile_transparent(char *dst, unsigned char index)
+0003f280	unpack_rle_rows	186	game	matched	default	src/unpack_rle_rows.c	void unpack_rle_rows(unsigned char *dst, signed char *src, short width)
+0003f340	draw_span_clipped	246	game	matched	default	src/draw_span_clipped.c	void draw_span_clipped(unsigned char *pixel, short index, unsigned char *image, unsigned short *offsets, short arg_5, short rows, short arg_7, short mode)
+0003f440	draw_span_by_mode	297	game	matched	default	src/draw_span_by_mode.c	void draw_span_by_mode(unsigned char *pixel, short index, unsigned char *image, unsigned short *offsets, short arg_5, short rows, short arg_7, short mode, short row)
+0003f570	build_view_planes	1229	game	same	default	src/build_view_planes.c	void build_view_planes(short y0, short x0)
+0003fa40	locate_mouse_cell	177	game	matched	default	src/locate_mouse_cell.c	void locate_mouse_cell(void)
+0003fb00	draw_view_window	863	game	same	default	src/draw_view_window.c	void draw_view_window(void)
+0003fe60	draw_view_cells	833	game	same	default	src/draw_view_cells.c	void draw_view_cells(short d_y, short d_x)
+000401b0	draw_map_cell	2440	game	same	default	src/draw_map_cell.c	void draw_map_cell(short row, short col, short cell_y, short cell_x, short level)
+00040b40	draw_indexed_sprite	41	game	matched	default	src/draw_map_cell.c	void draw_indexed_sprite(short index, int base, unsigned short *table, short y, short x, short flags)
+00040b70	blink_selection	138	game	matched	default	src/blink_selection.c	void blink_selection(short row, short column)
+00040c00	draw_unit_marks	724	game	matched	default	src/draw_unit_marks.c	void draw_unit_marks(short row, short col, short key3, short key4, short key5, short key6)
+00040ee0	plan_guided_shot	1282	game	matched	default	src/plan_guided_shot.c	void plan_guided_shot(void)
+000413f0	step_cursor_towards_last	323	game	matched	default	src/step_cursor_towards_last.c	void step_cursor_towards_last(void)
+00041690	find_route	426	game	matched	default	src/find_route.c	short find_route(short start, short goal, unsigned char units, short use_table)
+00041840	choose_link_toward	870	game	matched	default	src/choose_link_toward.c	unsigned char choose_link_toward(unsigned char from, unsigned char to, unsigned char units, short spent, short use_table)
+00041bb0	copy_record_bytes_to_table	108	game	matched	default	src/copy_record_bytes_to_table.c	void copy_record_bytes_to_table(void)
+00041c20	find_nearest_free_cell	669	game	matched	default	src/find_nearest_free_cell.c	void find_nearest_free_cell(void)
+00041ec0	search_spiral_cells	1468	game	matched	default	src/search_spiral_cells.c	void search_spiral_cells(short strict)
+00042480	set_path_points	295	game	matched	default	src/set_path_points.c	short set_path_points(short x, short y, short x2, short y2)
+000425b0	test_neighbour_cells	464	game	matched	default	src/test_neighbour_cells.c	void test_neighbour_cells(void)
+00042780	draw_floor_screen	411	game	matched	default	src/draw_floor_screen.c	void draw_floor_screen(void)
+00042920	draw_floor_tiles	609	game	matched	default	src/draw_floor_tiles.c	void draw_floor_tiles(short level)
+00042b90	draw_floor_cells	694	game	matched	default	src/draw_floor_cells.c	void draw_floor_cells(short level)
+00042e50	draw_tile	59	game	matched	default	src/draw_tile.c	void draw_tile(char *dst, unsigned short tile)
+00042e90	draw_tile_shaded	156	game	matched	default	src/draw_tile_shaded.c	void draw_tile_shaded(char *dst, unsigned short tile, signed char shade)
+00042f30	move_origin_with_view	137	game	matched	default	src/move_origin_with_view.c	void move_origin_with_view(void)
+00042fc0	run_phase	93	game	matched	default	src/run_phase.c	void run_phase(short phase)
+00043020	draw_phase_strips	180	game	matched	default	src/draw_phase_strips.c	void draw_phase_strips(void)
+000430e0	draw_view_rows	198	game	matched	default	src/draw_view_rows.c	void draw_view_rows(void)
+000431b0	draw_phase_strips_down	200	game	matched	default	src/draw_phase_strips_down.c	void draw_phase_strips_down(void)
+00043280	draw_phase_strips_up	191	game	matched	default	src/draw_phase_strips_up.c	void draw_phase_strips_up(void)
+00043340	draw_origin_cells	397	game	matched	default	src/draw_origin_cells.c	void draw_origin_cells(void)
+000434d0	draw_origin_cells_mirrored	409	game	matched	default	src/draw_origin_cells_mirrored.c	void draw_origin_cells_mirrored(void)
+00043670	draw_origin_cells_3	364	game	matched	default	src/draw_origin_cells_3.c	void draw_origin_cells_3(void)
+000437e0	draw_origin_cells_4	372	game	matched	default	src/draw_origin_cells_4.c	void draw_origin_cells_4(void)
+00043960	burn_cell_marks	757	game	matched	default	src/burn_cell_marks.c	void burn_cell_marks(void)
+00043c60	spread_marks	1491	game	matched	default	src/spread_marks.c	void spread_marks(void)
+00044240	spread_marks_to_neighbours	625	game	matched	default	src/spread_marks_to_neighbours.c	void spread_marks_to_neighbours(void)
+000444c0	apply_mark_damage_to_units	935	game	matched	default	src/apply_mark_damage_to_units.c	void apply_mark_damage_to_units(void)
+00044870	raise_unit_field_72	87	game	matched	default	src/raise_unit_field_72.c	void raise_unit_field_72(short index)
+000448d0	ignite_cell	470	game	matched	default	src/ignite_cell.c	void ignite_cell(signed char y, signed char x, signed char z, signed char bonus)
+00044ab0	pick_cell_mark	152	game	matched	default	src/pick_cell_mark.c	struct cell_mark *pick_cell_mark(void)
+00044b50	is_cell_marked	101	game	matched	default	src/is_cell_marked.c	unsigned char is_cell_marked(unsigned char y, unsigned char x, unsigned char z)
+00044bc0	clear_cell_bit	206	game	matched	default	src/clear_cell_bit.c	void clear_cell_bit(unsigned char y, unsigned char x, unsigned char z)
+00044c90	step_cell_marks	90	game	matched	default	src/step_cell_marks.c	void step_cell_marks(void)
+00044cf0	add_cell_mark	285	game	matched	default	src/add_cell_mark.c	void add_cell_mark(signed char y, signed char x, signed char z, signed char count, short flag)
+00044e10	find_cell_mark_with_flag	99	game	matched	default	src/find_cell_mark_with_flag.c	struct cell_mark *find_cell_mark_with_flag(unsigned char y, unsigned char x, unsigned char z, unsigned char flag)
+00044e80	find_cell_mark	84	game	matched	default	src/find_cell_mark.c	struct cell_mark *find_cell_mark(short x, short y, short z)
+00044f00	setup_battle_screens	376	game	matched	default	src/setup_battle_screens.c	void setup_battle_screens(void)
+00045080	tactical_frame_loop	613	game	matched	default	src/tactical_frame_loop.c	void tactical_frame_loop(void)
+000452f0	quit_geoscape	27	game	matched	default	src/quit_geoscape.c	void quit_geoscape(void)
+00045310	call_with_low_word	10	game	matched	default	src/call_with_low_word.c	void call_with_low_word(unsigned short code)
+00045330	load_bigob_file	327	game	matched	default	src/load_bigob_file.c	short load_bigob_file(void *buffer, short n)
+00045480	draw_unit_item_panels	606	game	matched	default	src/draw_unit_item_panels.c	void draw_unit_item_panels(void)
+000456e0	find_slot_for_kind	226	game	matched	default	src/find_slot_for_kind.c	short find_slot_for_kind(short kind, short mode)
+000457d0	probe_entry_at_cell	733	game	matched	default	src/probe_entry_at_cell.c	short probe_entry_at_cell(short row, short col, short k)
+00045ab0	find_entry_at_cursor	468	game	matched	default	src/find_entry_at_cursor.c	short find_entry_at_cursor(short kind)
+00045c90	probe_cell_points	99	game	matched	default	src/probe_cell_points.c	short probe_cell_points(short row, short col, short k)
+00045d00	probe_west_wall_layers	325	game	matched	default	src/probe_west_wall_layers.c	short probe_west_wall_layers(short y, short x, short z)
+00045e50	probe_north_wall_layers	325	game	matched	default	src/probe_north_wall_layers.c	short probe_north_wall_layers(short y, short x, short z)
+00045fa0	probe_object_layers	594	game	matched	default	src/probe_object_layers.c	short probe_object_layers(short y, short x, short z)
+00046200	check_plus_around_unit	420	game	matched	default	src/check_plus_around_unit.c	short check_plus_around_unit(struct entry14 *self)
+000463b0	test_line_between_entries	293	game	matched	default	src/test_line_between_entries.c	short test_line_between_entries(struct entry14 *pos)
+000464e0	set_second_point_and_run	60	game	matched	default	src/set_second_point_and_run.c	short set_second_point_and_run(short y, short x, short z)
+00046520	plan_ramp_to_point	316	game	matched	default	src/plan_ramp_to_point.c	short plan_ramp_to_point(short a, short b, short c, short d)
+00046660	search_ramp_to_target	758	game	matched	default	src/search_ramp_to_target.c	short search_ramp_to_target(short y, short x, short z, short target, short arg_5)
+00046960	bisect_ramp_to_target	505	game	matched	default	src/bisect_ramp_to_target.c	short bisect_ramp_to_target(short y, short x, short z, short target, short arg_5)
+00046b60	count_ramp_steps	200	game	matched	default	src/count_ramp_steps.c	short count_ramp_steps(short limit)
+00046c30	run_ramp_steps	95	game	matched	default	src/run_ramp_steps.c	short run_ramp_steps(short steps)
+00046c90	set_ramp_counts	145	game	matched	default	src/set_ramp_counts.c	void set_ramp_counts(short levels, short distance)
+00046d80	draw_unit_by_kind	416	game	matched	default	src/draw_unit_by_kind.c	void draw_unit_by_kind(struct battle_unit *unit, short y, short x, short walk_frame, short flags, short quarter)
+00046f40	draw_humanoid	2143	game	matched	default	src/draw_humanoid.c	void draw_humanoid(struct battle_unit *unit, short y, short x, short walk_frame, short flags, short item_dy, short step_mode)
+000477a0	draw_celatid	77	game	matched	default	src/draw_celatid.c	void draw_celatid(struct battle_unit *unit, short y, short x, short flags)
+000477f0	draw_silacoid	70	game	matched	default	src/draw_silacoid.c	void draw_silacoid(struct battle_unit *unit, short y, short x)
+00047860	draw_floater	1647	game	matched	default	src/draw_floater.c	void draw_floater(struct battle_unit *unit, short y, short x, short moving, short flags)
+00047ed0	draw_reaper	92	game	matched	default	src/draw_reaper.c	void draw_reaper(struct draw_record *rec, short y, short x, short walk_frame, short flags, int quarter)
+00047f50	draw_snakeman	1930	game	same	default	src/draw_snakeman.c	void draw_snakeman(struct battle_unit *unit, short y, short x, short moving, short flags)
+000486e0	draw_tank	372	game	matched	default	src/draw_tank.c	void draw_tank(struct battle_unit *unit, short y, short x, short flags, short quarter)
+00048860	draw_civilian	114	game	matched	default	src/draw_civilian.c	void draw_civilian(struct battle_unit *unit, short y, short x, short walk_frame, short flags)
+000488e0	draw_ethereal	465	game	matched	default	src/draw_ethereal.c	void draw_ethereal(struct battle_unit *unit, short y, short x, short group, short flags)
+00048ae0	draw_chryssalid	862	game	matched	default	src/draw_chryssalid.c	void draw_chryssalid(struct battle_unit *unit, short y, short x, short step, short flags)
+00048e40	draw_cyberdisc	190	game	matched	default	src/draw_cyberdisc.c	void draw_cyberdisc(struct battle_unit *unit, short y, short x, short quarter)
+00048fe0	refresh_unit_view	118	game	matched	default	src/refresh_unit_view.c	void refresh_unit_view(void)
+00049060	look_up_and_down	911	game	matched	default	src/look_up_and_down.c	void look_up_and_down(short x0, short y0, short z0, short dir, short range)
+000493f0	walk_line_beams	972	game	matched	default	src/walk_line_beams.c	void walk_line_beams(short x0, short y0, short z, short dir, short range)
+000497c0	mark_cell_and_spread	128	game	matched	default	src/mark_cell_and_spread.c	void mark_cell_and_spread(short x, short y, short z, short dir, short range)
+00049840	walk_line	327	game	matched	default	src/walk_line.c	void walk_line(short x0, short y0, short z, short dir, short range)
+00049990	sight_step_open	1856	game	matched	default	src/sight_step_open.c	short sight_step_open(short x, short y, short z, short open, short x1, short y1, short mark)
+0004a0d0	collect_sector_entries	782	game	matched	default	src/collect_sector_entries.c	void collect_sector_entries(short x0, short y0, short from, short dir, short range)
+0004a3e0	mark_slots_on_flagged_cells	139	game	matched	default	src/mark_slots_on_flagged_cells.c	void mark_slots_on_flagged_cells(void)
+0004a470	mark_cells_with_bit2	120	game	matched	default	src/mark_cells_with_bit2.c	void mark_cells_with_bit2(void)
+0004a4f0	walk_to_target	555	game	matched	default	src/walk_to_target.c	short walk_to_target(short x, short y, short z, short x2, short y2, short z2, short range)
+0004a740	in_sector	262	game	matched	default	src/in_sector.c	short in_sector(short x1, short y1, short x2, short y2, short dir)
+0004a850	grid_cell_flag	50	game	matched	default	src/grid_cell_flag.c	unsigned char *grid_cell_flag(short x, short y, short z)
+0004a890	step_z_and_test_cell	226	game	matched	default	src/step_z_and_test_cell.c	short step_z_and_test_cell(short *zp, short x, short y)
+0004a980	setup_ramp	247	game	matched	default	src/setup_ramp.c	void setup_ramp(short x0, short y0, short from, short x1, short y1, short to)
+0004aa80	walk_step_lines	931	game	matched	default	src/walk_step_lines.c	void walk_step_lines(short x0, short y0, short z0, short dir, short range, short step_dir)
+0004ae24	AllocDosMem	58	asm	todo	default		void *AllocDosMem(int bytes, int *selector)
+0004ae5e	kbhit	23	library	todo	default		
+0004ae75	strrchr	26	library	todo	default		
+0004ae8f	stat	271	library	todo	default		
+0004af9e	at2mode	108	library	todo	default		
+0004b00a	__open_flags	180	library	todo	default		
+0004b0be	__doopen	200	library	todo	default		
+0004b186	_fsopen	27	library	todo	default		
+0004b1a1	fopen	10	library	todo	default		
+0004b1ab	close_file	104	library	todo	default		
+0004b213	freopen	36	library	todo	default		
+0004b237	fread	458	library	todo	default		
+0004b401	fclose	47	library	todo	default		
+0004b430	__shutdown_stream_	21	library	todo	default		
+0004b445	__hex_	12	library	todo	default		
+0004b451	__MkTmpFile	105	library	todo	default		
+0004b4ba	__doclose	137	library	todo	default		
+0004b543	fgetc	137	library	todo	default		
+0004b5cc	__filbuf	47	library	todo	default		
+0004b5fb	__fill_buffer	171	library	todo	default		
+0004b6a6	strncmp	41	library	todo	default		
+0004b6cf	printf	34	library	todo	default		
+0004b6f1	Message	34	game	matched	sound	src/Message.c	void Message(char *m)
+0004b713	open_sound_device	326	game	matched	sound	src/open_sound_device.c	void open_sound_device(void)
+0004b859	SoundInit	1046	game	matched	sound	src/SoundInit.c	void SoundInit(void)
+0004bc6f	SoundShutDown	122	game	matched	sound	src/SoundShutDown.c	void SoundShutDown(void)
+0004bce9	SetMasterVolume	66	game	matched	sound	src/SetMasterVolume.c	void SetMasterVolume(int Vol)
+0004bd2b	StopTune	64	game	matched	sound	src/StopTune.c	void StopTune(void)
+0004bd6b	load_tune	457	game	matched	sound	src/load_tune.c	int load_tune(int tune)
+0004bf34	PostPending	81	game	matched	sound	src/PostPending.c	void PostPending(SNDSTRUC *snd)
+0004bf85	PendingStatus	190	game	matched	sound	src/PendingStatus.c	int PendingStatus(void)
+0004c043	ProcessAllChannels	838	game	matched	sound	src/ProcessAllChannels.c	void ProcessAllChannels(void)
+0004c389	ProcessSound	31	game	matched	sound	src/ProcessSound.c	void ProcessSound(void)
+0004c3a8	TimerRoutine	325	game	matched	sound	src/TimerRoutine.c	void TimerRoutine(void)
+0004c4ed	GetLowerPriority	219	game	matched	sound	src/GetLowerPriority.c	int GetLowerPriority(unsigned short p)
+0004c5c8	FindSampleSlot	204	game	matched	sound	src/FindSampleSlot.c	int FindSampleSlot(void)
+0004c694	LookForResident	100	game	matched	sound	src/LookForResident.c	short LookForResident(int Num)
+0004c6f8	load_sample	628	game	matched	sound	src/load_sample.c	short load_sample(int id)
+0004c96c	SoundFilter	425	game	matched	sound	src/SoundFilter.c	int SoundFilter(int Num)
+0004cb15	play_sound	656	game	matched	wc10-sound	src/play_sound.c	int play_sound(short id, short vol, short x)
+0004cda5	SoundInit2	41	game	matched	sound	src/SoundInit2.c	void SoundInit2(void)
+0004cdce	StopFx	128	game	matched	sound	src/StopFx.c	void StopFx(int Num)
+0004ce4e	stop_sound_device	58	game	matched	sound	src/stop_sound_device.c	void stop_sound_device(void)
+0004ce88	restart_sound_device	78	game	matched	sound	src/restart_sound_device.c	void restart_sound_device(void)
+0004ced6	getch	29	library	todo	default		
+0004cef3	FUN_0004cef3	1	library	todo	default		
+0004cef4	exit	24	library	todo	default		
+0004cf0c	_exit	22	library	todo	default		
+0004cf22	filelength	61	library	todo	default		
+0004cf5f	_nmalloc	227	library	todo	default		
+0004d042	perror	74	library	todo	default		
+0004d08c	fwrite	487	library	todo	default		
+0004d273	FUN_0004d273	17	library	todo	default		
+0004d284	vcprintf	25	library	todo	default		
+0004d29d	cprintf	38	library	todo	default		
+0004d2c3	_nfree	94	library	todo	default		
+0004d321	FUN_0004d321	6	library	todo	default		
+0004d327	rand	36	library	todo	default		int rand(void)
+0004d34b	srand	16	library	todo	default		
+0004d35b	atoi	87	library	todo	default		
+0004d3b2	time	45	library	todo	default		
+0004d45a	FUN_0004d45a	537	library	todo	default		
+0004d673	__do_exit_with_msg__	66	library	todo	default		
+0004d6b5	FUN_0004d6b5	1	library	todo	default		
+0004d6b6	strpbrk	71	library	todo	default		
+0004d702	FUN_0004d702	12	library	todo	default		
+0004d725	FUN_0004d725	12	library	todo	default		
+0004d738	getcwd	138	library	todo	default		
+0004d7c2	chdir	31	library	todo	default		
+0004d7e1	tolower	14	library	todo	default		
+0004d7ef	_d2ttime	102	library	todo	default		
+0004d855	strchr	26	library	todo	default		
+0004d870	strcmp	161	library	todo	default		
+0004d911	open	36	library	todo	default		
+0004d935	sopen	453	library	todo	default		
+0004dafa	__set_binary	101	library	todo	default		
+0004db5f	__allocfp	168	library	todo	default		
+0004dc07	__freefp	57	library	todo	default		
+0004dc40	__purgefp	30	library	todo	default		
+0004dc5e	__update_buffer	66	library	todo	default		
+0004dca0	fseek	252	library	todo	default		
+0004dd9c	__chktty	49	library	todo	default		
+0004ddcd	__ioalloc	119	library	todo	default		
+0004de44	__qread	31	library	todo	default		
+0004de63	getpid	6	library	todo	default		
+0004de69	__flush	191	library	todo	default		
+0004df28	ftell	48	library	todo	default		
+0004df58	lseek	65	library	todo	default		
+0004df99	__close	50	library	todo	default		
+0004dfd5	__flushall	47	library	todo	default		
+0004e004	getche	29	library	todo	default		
+0004e021	file_putc	17	library	todo	default		
+0004e032	__fprtf	133	library	todo	default		
+0004e0b8	FUN_0004e0b8	8	library	todo	default		
+0004e0c0	__CHK	16	library	todo	default		
+0004e0d3	_STK	30	library	todo	default		
+0004e0f1	FUN_0004e0f1	26	library	todo	default		
+0004e10b	DigPlayDPMI	22	library	todo	default		short __cdecl DigPlayDPMI(SNDSTRUC *sound)
+0004e121	DigPlay	23	library	todo	default		short __cdecl DigPlay(SNDSTRUC *sound)
+0004e138	SetDPMIMode	21	library	todo	default		void __cdecl SetDPMIMode(short mode)
+0004e14d	_ReportVersionNumber	18	library	todo	default		
+0004e199	AudioCapabilities	12	library	todo	default		short __cdecl AudioCapabilities(void)
+0004e1da	StopSound	12	library	todo	default		void __cdecl StopSound(void)
+0004e1f7	PostPendingDPMI	24	library	todo	default		short __cdecl PostPendingDPMI(SNDSTRUC *sound)
+0004e20f	PostAudioPending	23	library	todo	default		short __cdecl PostAudioPending(SNDSTRUC *sound)
+0004e226	PendingStatusDPMI	12	library	todo	default		int __cdecl PendingStatusDPMI(void)
+0004e232	AudioPendingStatus	12	library	todo	default		short __cdecl AudioPendingStatus(void)
+0004e254	SetPlayMode	22	library	todo	default		short __cdecl SetPlayMode(short mode)
+0004e26a	PendingAddress	21	library	todo	default		char *__cdecl PendingAddress(void)
+0004e27f	ReportSemaphoreAddress	26	library	todo	default		short *__cdecl ReportSemaphoreAddress(void)
+0004e2af	SetBackFillMode	22	library	todo	default		short __cdecl SetBackFillMode(short mode)
+0004e2c5	ReportDMAC	12	library	todo	default		short __cdecl ReportDMAC(void)
+0004e2d1	NullSound	21	library	todo	default		void __cdecl NullSound(char *buffer, short length, short value)
+0004e2e6	VerifyDMA	28	library	todo	default		short __cdecl VerifyDMA(char *buffer, short length)
+0004e369	RealPtr	27	library	todo	default		long __cdecl RealPtr(void *address)
+0004e458	callreal	34	library	todo	default		int __cdecl callreal(RMC_BLK *regs)
+0004e47a	DosSeek	43	library	todo	default		int __cdecl DosSeek(int handle, long offset, int whence)
+0004e4a5	DosOpen	31	library	todo	default		int __cdecl DosOpen(char *name, char *mode)
+0004e4c4	DosClose	15	library	todo	default		int __cdecl DosClose(int handle)
+0004e4d3	DosRead	32	library	todo	default		int __cdecl DosRead(void *buffer, int length, int handle)
+0004e56b	ReduceSample	41	library	todo	default		void __cdecl ReduceSample(void *samples, int length)
+0004e594	dossetmem	54	library	todo	default		void __cdecl dossetmem(void *target, int value, int length)
+0004e5ca	dosaddstring	43	library	todo	default		void __cdecl dosaddstring(void *target, void *samples, int length, void *volume)
+0004e5f5	dosaddstereostring	65	library	todo	default		void __cdecl dosaddstereostring(void *target, void *samples, int length, void *left, void *right)
+0004e636	dosaddSurroundstring	53	library	todo	default		void __cdecl dosaddSurroundstring(void *target, void *samples, int length, void *volume)
+0004e66b	dosxormem	35	library	todo	default		void __cdecl dosxormem(void *target, int value, int length)
+0004e68e	strcat	55	library	todo	default		
+0004e6c6	__MemAllocator	163	library	todo	default		
+0004e76e	_MemFree	267	library	todo	default		
+0004e879	__unlink	63	library	todo	default		
+0004e8b8	__FreeDPMIBlocks	94	library	todo	default		
+0004e916	__ReAllocDPMIBlock	234	library	todo	default		
+0004ea00	__LinkUpNewMHeap	116	library	todo	default		
+0004ea74	__LastFree	78	library	todo	default		
+0004eac2	RationalAlloc	211	library	todo	default		
+0004eb95	__CreateNewNHeap	175	library	todo	default		
+0004ec44	__ExpandDGROUP	324	library	todo	default		
+0004ed88	__AdjustAmount	119	library	todo	default		
+0004edff	__nmemneed_	3	library	todo	default		
+0004ee02	fputs	129	library	todo	default		
+0004ee83	FUN_0004ee83	6	library	todo	default		
+0004ee89	FUN_0004ee89	6	library	todo	default		
+0004ee8f	FUN_0004ee8f	23	library	todo	default		
+0004eea6	fputc	164	library	todo	default		
+0004ef4a	write	465	library	todo	default		
+0004f11b	FUN_0004f11b	15	library	todo	default		
+0004f12a	__prtf	641	library	todo	default		
+0004f3ab	getprintspecs	307	library	todo	default		
+0004f4de	evalflags	91	library	todo	default		
+0004f539	far_strlen	36	library	todo	default		
+0004f55d	far_other_strlen	35	library	todo	default		
+0004f580	fmt4hex	97	library	todo	default		
+0004f5e1	FixedPoint_Format	219	library	todo	default		
+0004f6bc	float_format	7	library	todo	default		
+0004f6c3	formstring	1097	library	todo	default		
+0004fb0c	zupstr	24	library	todo	default		
+0004fb24	__getctime	195	library	todo	default		
+0004fbe7	mktime	340	library	todo	default		
+0004fd3b	_CMain	79	library	todo	default		
+0004fd8a	_InitRtns	75	library	todo	default		
+0004fdd5	_FiniRtns	79	library	todo	default		
+0004fe24	__Init_Argv	189	library	todo	default		
+0004fee1	_SplitParms	233	library	todo	default		
+0004ffca	__setbits	62	library	todo	default		
+00050008	strncpy	37	library	todo	default		
+00050039	__set_errno_dos	102	library	todo	default		
+0005009f	isatty	30	library	todo	default		
+000500bd	__IOMode	85	library	todo	default		
+00050112	__SetIOMode	21	library	todo	default		
+00050130	memset	24	library	todo	default		
+00050148	tell	17	library	todo	default		
+00050159	__InitFiles	120	library	todo	default		
+000501d1	__full_io_exit_	12	library	todo	default		
+000501e2	docloseall	82	library	todo	default		
+00050234	__qwrite	124	library	todo	default		
+000502b0	unlink	31	library	todo	default		
+000502d4	__fatal_runtime_error	29	library	todo	default		
+000502f1	sbrk	191	library	todo	default		
+000503b0	__brk	194	library	todo	default		
+00050472	stackavail	9	library	todo	default		
+000504a0	utoa	74	library	todo	default		
+000504ea	itoa	27	library	todo	default		
+00050505	FUN_00050505	18	library	todo	default		
+0005053c	ultoa	73	library	todo	default		
+00050585	ltoa	27	library	todo	default		
+000505a0	toupper	14	library	todo	default		
+000505ae	__leapyear	59	library	todo	default		
+000505e9	calc_yday	229	library	todo	default		
+000506ce	check_order	40	library	todo	default		
+000506f6	__isindst	676	library	todo	default		
+0005099a	time_less	48	library	todo	default		
+000509ca	__brktime	277	library	todo	default		
+00050adf	_gmtime	28	library	todo	default		
+00050afb	FUN_00050afb	13	library	todo	default		
+00050b09	tzset	720	library	todo	default		
+00050b1c	parse_time	38	library	todo	default		
+00050b42	parse_offset	278	library	todo	default		
+00050c58	parse_rule	242	library	todo	default		
+00050dd9	__CommonInit_	11	library	todo	default		
+00050df0	_STOSB	49	library	todo	default		
+00050e27	_STOSD	108	library	todo	default		
+00050e93	__EnterWVIDEO	38	library	todo	default		
+00050eb9	getenv	90	library	todo	default		
+00050f13	strnicmp	87	library	todo	default		
+00050f6a	__setenvp	212	library	todo	default		
