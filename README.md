@@ -10,6 +10,11 @@ C sources of the three game programs, reconstructed from the originals with [re-
 
 The small loader `RUN.EXE` and the sound drivers are not part of this.
 
+## Versions
+
+- `1.0`: the decompilation alone, C sources that rebuild the three DOS programs.
+- `2.0`: with the native Linux programs, music and high-resolution pictures.
+
 ## Build the DOS programs
 
 You need your own copies of:
@@ -29,7 +34,7 @@ The programs are written to `build/`. They are not byte-identical to the origina
 
 ## Native Linux programs
 
-`native/` compiles the same sources with gcc and SDL3: no DOS, any window size, music and effects, and high-resolution pictures (`hd/`, F11 switches). GitHub builds both after each push: see the artifacts of the last run under Actions.
+`native/` compiles the same sources with gcc and SDL3: no DOS, any window size, music and effects, and high-resolution pictures (`hd/`, F11 switches). Both packages are under [Releases](https://github.com/eDOSmancer/xcom-re/releases); GitHub builds them from each version tag.
 
 **This is not the game.** The programs stop without the original program files, and maps, texts, sounds, music and rules are read from them and from the game folder. You need your own copy of X-COM: UFO Defense.
 

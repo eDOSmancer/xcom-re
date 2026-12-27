@@ -1,12 +1,10 @@
 # Two separate builds. Nothing of the original game is needed or used here; the player needs an own copy.
 #   programs: the native Linux programs (32-bit, SDL3 inside)      pictures: the high-resolution pictures, checked and packed
-# Every push: artifacts of the run. A tag v...: also a release with both.
+# A version tag (2.0): a release with both packages. Started by hand or by a pull request: only artifacts of the run.
 name: build
 on:
   push:
-    branches: [main]
-    tags: ['v*']
-    paths-ignore: ['**.md']
+    tags: ['[0-9]+.[0-9]+*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -82,7 +80,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [programs, pictures]
     runs-on: ubuntu-24.04
     permissions:
@@ -97,6 +95,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum xcom-native-linux.tar.gz xcom-hd-masters.zip > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "X-COM native $GITHUB_REF_NAME" \
             --notes "Your own copy of the game is needed. Unpack the programs, then the pictures inside xcom-native, and start: ./play --game FOLDER" \
             xcom-native-linux.tar.gz xcom-hd-masters.zip SHA256SUMS
